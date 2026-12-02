@@ -245,6 +245,32 @@
             color: var(--base);
         }
 
+        .section-note {
+            margin-top: 24px;
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            line-height: 1.75;
+        }
+        .section-note strong { color: var(--text); font-weight: 700; }
+
+        .mini-list { list-style: none; }
+        .mini-list li {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 14px;
+            padding-left: 16px;
+            position: relative;
+        }
+        .mini-list li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--base);
+        }
+        .mini-list li:last-child { margin-bottom: 0; }
+        .mini-list li strong { color: var(--text); font-weight: 700; }
+
         /* WHO IT'S FOR GRID */
         .for-grid {
             display: grid;
@@ -570,7 +596,7 @@
         <p class="hero-kicker">1:1 Mentoring Programme</p>
         <h1>The Strategic<br>Pivot Lab</h1>
         <p class="hero-sub">
-            For high-performing <strong>lawyers and specialists</strong> who want to move beyond the "Support Function" label — into Deal Strategy, Chief of Staff, VC, or international commercial roles.
+            A judgment-free sounding board and a reality check for <strong>lawyers</strong> who want out of pure legal work and into commercial roles.
         </p>
         <div class="pull-quote">
             <div class="pq-label">[ The Problem ]</div>
@@ -608,12 +634,81 @@
                 <p>You have a regulatory or public sector background and want to move into tech policy, government affairs, or commercial strategy at a large company. You need to reframe "regulatory insight" as business-critical — not just advisory.</p>
             </div>
         </div>
+        <p class="section-note">Applicants have ranged from <strong>final-year students to 15-year veterans</strong>. This is not for anyone who wants to stay in litigation.</p>
+    </div>
+
+    <!-- WHAT'S HOLDING YOU BACK -->
+    <div class="section" id="blockers">
+        <div class="section-header">
+            <span class="section-num">02</span>
+            <span class="section-title">What's Holding You Back</span>
+        </div>
+        <div class="philosophy-grid">
+            <div class="phil-cell dark">
+                <div class="phil-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h4>The Traps</h4>
+                <ul class="mini-list">
+                    <li><strong>The Lawyer trap:</strong> seen only as a lawyer, identity tied to the job.</li>
+                    <li><strong>The Specialist trap:</strong> deep in one area, no commercial breadth.</li>
+                    <li><strong>The Policy Expert trap:</strong> expertise that does not translate to business decisions.</li>
+                </ul>
+            </div>
+            <div class="phil-cell light">
+                <div class="phil-icon"><i class="fa-solid fa-lock"></i></div>
+                <h4>The Blockers</h4>
+                <ul class="mini-list">
+                    <li><strong>Network:</strong> "I don't know anyone in VC/Strategy"</li>
+                    <li><strong>Commercial IQ:</strong> reading a P&amp;L, financials, ratios.</li>
+                    <li><strong>Risk appetite:</strong> pay cut, title drop, no Plan B.</li>
+                    <li><strong>Narrative:</strong> cannot explain commercial value, imposter feeling.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section" id="how">
+        <div class="section-header">
+            <span class="section-num">03</span>
+            <span class="section-title">How It Works</span>
+        </div>
+        <div class="deliverables fade-up">
+            <p class="deliverables-intro">1:1, 45 to 60 minutes, usually a single session, follow-ups ad hoc. Not a course, no fixed curriculum. A conversation with a person who has done it, not a program.</p>
+            <div class="deliverable-item">
+                <span class="deliverable-marker">[ I ]</span>
+                <div>
+                    <h4>Diagnose.</h4>
+                    <p>Your situation, what is trapping you, what you have tried.</p>
+                </div>
+            </div>
+            <div class="deliverable-item">
+                <span class="deliverable-marker">[ II ]</span>
+                <div>
+                    <h4>Reframe.</h4>
+                    <p>What your legal skills are in commercial terms. A risk barometer, looking around corners, judgment over Excel, industry focus as a superpower.</p>
+                </div>
+            </div>
+            <div class="deliverable-item">
+                <span class="deliverable-marker">[ III ]</span>
+                <div>
+                    <h4>Decide.</h4>
+                    <p>The big calls. MBA, LLM, SQE, in-house vs firm, geography, pay. One-way doors vs two-way doors: take consensus for irreversible ones, act fast on reversible ones.</p>
+                </div>
+            </div>
+            <div class="deliverable-item">
+                <span class="deliverable-marker">[ IV ]</span>
+                <div>
+                    <h4>Act.</h4>
+                    <p>Narrative, CV, network, warm introductions where they fit, and a concrete next step with a date to reassess.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- PHILOSOPHY -->
     <div class="section" id="philosophy">
         <div class="section-header">
-            <span class="section-num">02</span>
+            <span class="section-num">04</span>
             <span class="section-title">The Philosophy: Bias for Action</span>
         </div>
         <div class="philosophy-grid">
@@ -633,11 +728,11 @@
     <!-- WHAT YOU GET -->
     <div class="section" id="deliverables">
         <div class="section-header">
-            <span class="section-num">03</span>
+            <span class="section-num">05</span>
             <span class="section-title">What You Walk Away With</span>
         </div>
         <div class="deliverables fade-up">
-            <p class="deliverables-intro">Each session is 1:1, structured around your specific situation — not a generic playbook.</p>
+            <p class="deliverables-intro">Each session is 1:1, structured around your specific situation — not a generic playbook. You leave with a decision on the big question, a narrative that works in commercial settings, and a next step with a date to reassess.</p>
             <div class="deliverable-item">
                 <span class="deliverable-marker">[ I ]</span>
                 <div>
@@ -666,13 +761,20 @@
                     <p>Direct warm intros to people in the roles or firms you're targeting — when it makes sense.</p>
                 </div>
             </div>
+            <div class="deliverable-item">
+                <span class="deliverable-marker">[ V ]</span>
+                <div>
+                    <h4>A decision and a next step.</h4>
+                    <p>A call on the big question: MBA, SQE, in-house vs firm, geography, pay, and a concrete next step with a date to reassess.</p>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- WHY I RUN THIS -->
     <div class="section" id="about">
         <div class="section-header">
-            <span class="section-num">04</span>
+            <span class="section-num">06</span>
             <span class="section-title">Why I Run This</span>
         </div>
         <div class="credibility fade-up">
@@ -687,7 +789,7 @@
         <div class="cta-block fade-up">
             <h3>Ready to Architect<br>Your Pivot?</h3>
             <p class="cta-sub">Apply for a 1:1 session. Tell me where you are and what you're trying to build.</p>
-            <p class="cta-note">Sessions are free &nbsp;·&nbsp; Spots are limited</p>
+            <p class="cta-note">Free &nbsp;·&nbsp; Pay it forward &nbsp;·&nbsp; No charge, no course, no funnel</p>
             <a href="https://forms.gle/JnvS4jfuUFDCRyYw7" target="_blank" class="cta-btn">
                 Submit Application <i class="fa-solid fa-arrow-right"></i>
             </a>
