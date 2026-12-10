@@ -360,35 +360,47 @@
         }
 
         /* WRITING */
-        .writing-soon {
+        .writing-entry {
             border: 1px dotted var(--dotted);
-            padding: 36px;
-            text-align: center;
+            padding: 36px 40px;
         }
 
-        .ws-kicker {
+        .writing-date {
             font-family: var(--label);
             font-size: 0.75rem;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--text-dim);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
-        .writing-soon h3 {
+        .writing-entry h3 {
             font-family: var(--head);
             font-weight: 600;
-            font-size: 1rem;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
             color: var(--text);
-            margin-bottom: 8px;
+            line-height: 1.25;
+            margin-bottom: 10px;
         }
 
-        .writing-soon p {
+        .writing-entry h3 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .writing-entry h3 a:hover { color: var(--base); }
+
+        .writing-entry p {
             font-size: 0.95rem;
             color: var(--text-dim);
-            max-width: 340px;
-            margin: 0 auto;
-            line-height: 1.75;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 22px;
+        }
+
+        .writing-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
         }
 
         /* FOOTER */
@@ -461,6 +473,7 @@
             .nav-links { flex-direction: row; gap: 14px; }
             .arc-entry { grid-template-columns: 52px 1fr; }
             .pivot-block { padding: 24px 20px; }
+            .writing-entry { padding: 24px 20px; }
             .pivot-block::after { display: none; }
             footer { flex-direction: column; }
             .footer-links { align-items: flex-start; }
@@ -478,6 +491,7 @@
                 <a href="#arc">Career</a>
                 <a href="#running">Running</a>
                 <a href="pivot-lab.html">Pivot Lab</a>
+                <a href="blog/index.html">Writing</a>
             </div>
             <span class="nav-bracket">]]&#10;]</span>
         </div>
@@ -667,10 +681,14 @@
             <span class="section-num">04</span>
             <span class="section-title">Writing</span>
         </div>
-        <div class="writing-soon fade-up">
-            <div class="ws-kicker">[ Status ]</div>
-            <h3>Coming soon.</h3>
-            <p>Notes on commercial strategy, career transitions, and what it actually takes to do hard things well. Not content — thinking in public.</p>
+        <div class="writing-entry fade-up">
+            <div class="writing-date">10 December 2026</div>
+            <h3><a href="blog/the-y2ai-cleanup.html">The Y2AI Cleanup</a></h3>
+            <p>Indian IT wins if it becomes the accountability layer for AI output. Not content — thinking in public.</p>
+            <div class="writing-links">
+                <a href="blog/the-y2ai-cleanup.html" class="pivot-link">Read the essay →</a>
+                <a href="blog/index.html" class="pivot-link">All writing →</a>
+            </div>
         </div>
     </div>
 
@@ -689,6 +707,9 @@
             </a>
             <a href="pivot-lab.html">
                 <i class="fa-solid fa-flask"></i> Pivot Lab
+            </a>
+            <a href="blog/index.html">
+                <i class="fa-solid fa-pen"></i> Writing
             </a>
         </div>
         <div class="footer-copy">© 2026 Prashant Roy. All rights reserved.</div>

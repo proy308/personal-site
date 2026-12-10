@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Y2AI Cleanup | Prashant Roy</title>
+    <meta name="description" content="Indian IT wins if it becomes the accountability layer for AI output.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://prashantroy.com/blog/the-y2ai-cleanup.html">
+    <meta property="og:title" content="The Y2AI Cleanup | Prashant Roy">
+    <meta property="og:description" content="Indian IT wins if it becomes the accountability layer for AI output.">
+    <meta property="og:image" content="https://prashantroy.com/meta-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:image" content="https://prashantroy.com/meta-image.jpg">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'Jackwrite';
+            src: url('../jackwrite-400-normal.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Jackwrite';
+            src: url('../jackwrite-700-normal.woff2') format('woff2');
+            font-weight: 700; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_normal_400.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_italic_400.woff2') format('woff2');
+            font-weight: 400; font-style: italic;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_normal_600.woff2') format('woff2');
+            font-weight: 600; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('../josefin-sans-400-normal.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('../josefin-sans-600-normal.woff2') format('woff2');
+            font-weight: 600; font-style: normal;
+        }
+
+        :root {
+            --bg:       #19191a;
+            --bg-alpha: #19191aee;
+            --base:     #9fd4df;
+            --text:     #d8eeef;
+            --text-dim: #7ea8b0;
+            --rule:     #fafafa18;
+            --dotted:   #fafafa28;
+            --body:     'Jackwrite', Georgia, serif;
+            --head:     'Overused Grotesk', sans-serif;
+            --label:    'Josefin Sans', sans-serif;
+            --max:      760px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            background-image: url('../groovepaper.png');
+            background-size: 300px;
+            color: var(--text);
+            font-family: var(--body);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 100;
+            background-color: var(--bg-alpha);
+            background-image: url('../groovepaper.png');
+            background-size: 300px;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--base);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-bracket {
+            font-family: var(--body);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.3;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .nav-links a {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--base); }
+
+        /* HERO */
+        .hero {
+            padding-top: 136px;
+            padding-bottom: 56px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .hero-kicker {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.1;
+            color: var(--base);
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-bio {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        .hero-bio strong { color: var(--base); font-weight: 700; }
+
+        /* SECTIONS */
+        .section {
+            padding: 52px 0;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 36px;
+            padding-bottom: 14px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .section-num {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: var(--text-dim);
+        }
+
+        .section-title {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--base);
+        }
+
+        /* ARC */
+        .arc-entry {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px dotted var(--dotted);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .arc-entry.visible { opacity: 1; transform: translateY(0); }
+
+        .arc-year {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            padding-top: 3px;
+            line-height: 1.5;
+        }
+
+        .arc-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 4px;
+        }
+
+        .arc-logo {
+            width: 20px; height: 20px;
+            object-fit: contain;
+            border-radius: 3px;
+            background: rgba(159,212,223,0.07);
+            padding: 2px;
+            border: 1px solid var(--dotted);
+            flex-shrink: 0;
+        }
+
+        .arc-logo-fallback {
+            width: 20px; height: 20px;
+            border-radius: 3px;
+            background: rgba(159,212,223,0.07);
+            border: 1px solid var(--dotted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            flex-shrink: 0;
+            letter-spacing: 0.03em;
+        }
+
+        .arc-org {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--base);
+        }
+
+        .arc-role {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .arc-desc {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* PIVOT */
+        .pivot-block {
+            border: 1px dotted var(--dotted);
+            padding: 36px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pivot-block::after {
+            content: '[ SPL ]';
+            position: absolute;
+            right: 28px; top: 20px;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: var(--rule);
+        }
+
+        .pivot-kicker {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--base);
+            margin-bottom: 10px;
+        }
+
+        .pivot-block h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--text);
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .pivot-block p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 22px;
+        }
+
+        .pivot-link {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--base);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--base);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+        .pivot-link:hover { opacity: 0.65; }
+
+        /* RUNNING */
+        .strava-wrap { display: flex; flex-direction: column; gap: 14px; }
+
+        .strava-context {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* WRITING */
+        .writing-soon {
+            border: 1px dotted var(--dotted);
+            padding: 36px;
+            text-align: center;
+        }
+
+        .ws-kicker {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .writing-soon h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .writing-soon p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            max-width: 340px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 44px 0 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-name {
+            font-family: var(--head);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--base);
+        }
+
+        .footer-tagline {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: color 0.15s;
+        }
+        .footer-links a:hover { color: var(--base); }
+
+        .footer-copy {
+            width: 100%;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: var(--rule);
+            padding-top: 20px;
+            border-top: 1px dotted var(--dotted);
+        }
+
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 560px) {
+            .nav-bracket { display: none; }
+            .nav-links { flex-direction: row; gap: 14px; }
+            .arc-entry { grid-template-columns: 52px 1fr; }
+            .pivot-block { padding: 24px 20px; }
+            .pivot-block::after { display: none; }
+            footer { flex-direction: column; }
+            .footer-links { align-items: flex-start; }
+        }
+    
+        /* ARTICLE */
+        .article {
+            padding-top: 136px;
+            padding-bottom: 56px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .article-kicker {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .article h1 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.1;
+            color: var(--base);
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .article-date {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 36px;
+        }
+
+        .article-body h2 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--base);
+            margin: 44px 0 16px;
+            line-height: 1.3;
+        }
+
+        .article-body p {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .article-body ol {
+            margin: 0 0 18px 22px;
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .article-body ol li { margin-bottom: 10px; }
+
+        .article-back {
+            margin-top: 44px;
+            padding-top: 24px;
+            border-top: 1px dotted var(--dotted);
+        }
+
+        /* BLOG INDEX */
+        .blog-entry {
+            padding: 24px 0;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .blog-date {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .blog-entry h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .blog-entry h3 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .blog-entry h3 a:hover { color: var(--base); }
+
+        .blog-entry p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-name">Prashant Roy</a>
+        <div class="nav-right">
+            <span class="nav-bracket">[[&#10;[</span>
+            <div class="nav-links">
+                <a href="../index.html#arc">Career</a>
+                <a href="../index.html#running">Running</a>
+                <a href="../pivot-lab.html">Pivot Lab</a>
+                <a href="index.html">Writing</a>
+            </div>
+            <span class="nav-bracket">]]&#10;]</span>
+        </div>
+    </div>
+</nav>
+
+<div class="wrap">
+
+    <!-- ARTICLE -->
+    <div class="article">
+        <div class="article-kicker">Writing</div>
+        <h1>The Y2AI Cleanup</h1>
+        <div class="article-date">10 December 2026</div>
+        <div class="article-body">
+            <p>Indian IT did not become important because Indian engineers were cheap. It became important in the late 1990s because there was a perfect storm, and thousands of engineers were needed to read, fix, and test code that machines could not fix on their own. That storm was Y2K.</p>
+            <p>AI is creating a storm of the same shape, and for the same reason. We are generating code faster than we can check it, and the checking is where the work now lives.</p>
+            <p>That is the thesis of this publication. Not that AI kills Indian IT, and not that cheap labour saves it. The narrower claim, and the one worth testing over the next month, is this: Indian IT wins if it becomes the accountability layer for AI output, the place where AI generated code is made production ready, audited, integrated into legacy systems, and owned when it goes wrong. It loses if it tries to defend the old pyramid, junior headcount billed by the hour, while the work underneath it is automated.</p>
+            <h2>1. The slop is real</h2>
+            <p>The cleanup need is not a hunch. Veracode found 38 to 44 percent of AI generated code fails security tests, 44 percent in its July 2026 snapshot and 38 percent in October. GitClear found code clones up from 8.3 percent to 12.3 percent while refactoring collapsed. Anyone who has shipped AI written code will recognise the pattern: it compiles, it looks plausible, and it is wrong in ways that only show up in production, in security review, or in an audit.</p>
+            <p>Volume makes it worse. When code costs almost nothing to generate, organisations generate far more of it, and the share that needs human review grows with it. That is the first half of the argument. The second half is who does the reviewing, and on what commercial terms.</p>
+            <h2>2. The Y2K parallel, and where it breaks</h2>
+            <p>Y2K worked for Indian IT because three things were true at once. There was a hard deadline. The work could not be automated away, because the tools of the time could not read legacy code reliably. And clients paid time and materials for headcount, because they had no choice.</p>
+            <p>AI cleanup shares the first two features in a weaker form, and it does not share the third at all. There is no hard deadline, so clients can defer the cleanup. AI tools do clean up much of their own mess, so the work is partly automatable. And clients now demand fixed price deals with AI productivity passed through to them, not open ended headcount billing.</p>
+            <p>That is the honest break in the parallel, and it matters more than the parallel itself. Y2K was a headcount business. The AI cleanup, if it is a business at all, has to be priced for outcomes, not for juniors.</p>
+            <h2>3. The true cost of a token</h2>
+            <p>The optimist case is simple: compute gets cheaper every year, so tokens will get cheaper than Indian engineers, and the cleanup will be automated too. Epoch AI measured the cost of a fixed unit of capability falling by a median of about 13 times a year since 2023. That is a serious number, and this thesis has to answer it.</p>
+            <p>My answer is that the price you see is not the true cost. Most compute is tied up in long term commitments, and the cheapest models in use today are subsidised. Anthropic has about $900 billion in infrastructure commitments. Alphabet spent $91.4 billion in capital expenditure in 2025. Those costs have to be recovered somewhere, and the current token price does not obviously reflect them.</p>
+            <p>That does not mean tokens stay expensive forever. It means betting the whole thesis on token deflation continuing at 13 times a year is a bet on a trend, not a fact. The test to watch is whether token use per task grows faster than the cost per token falls. If it does, the total cost of getting a piece of work done with AI stays high, and human review stays comparatively cheap. If it does not, the maths flips, and this thesis is wrong.</p>
+            <h2>4. What law tells us about outsourcing</h2>
+            <p>The closest parallel is not Y2K. It is law, and the Odd Lots episode "Why AI Might Actually Create More Work for Lawyers" with Gary Wingens, chair of Lowenstein Sandler, lays it out plainly. Law and outsourcing run on the same model: juniors doing hours, billed by time, with the senior layer taking the margin. AI collapses the junior tier in both.</p>
+            <p>Wingens' point is subtler than "AI kills lawyers". His firm's due diligence costs fell about 70 percent on one matter, from around $10 million to around $3 million, and work that had been priced out of existence suddenly happened. Billing rates rose while total client bills fell. Cheaper work unlocked more work. That is Jevons paradox, and it is the best case for Indian IT too: if AI makes a piece of work cheap enough, clients will ask for more of it, including the cleanup.</p>
+            <p>But the contract shape changes in both industries, and this is where my background matters. Clients refuse to pay for hours and demand a fixed price, and the provider has to pass on the AI savings. That is already visible in Indian IT earnings: Infosys clients demanding productivity pass throughs, and HCLTech flagging a deal that was $100 million becoming $80 million.</p>
+            <p>The sharpest point, and the one only a deal person would name, is the change order. Change orders are how Indian IT grows revenue inside an account once the base deal is signed. If AI makes scope predictable, and clients hold providers to fixed prices with pass throughs, that engine stalls, unless providers avoid signing away unlimited remediation liability inside fixed price SLAs. Providers will need to stop relying on change orders to get more revenue out of the same client, and be ready to pass on the cost savings that come from using AI.</p>
+            <p>One caveat cuts against Indian IT, and it is the gap in the whole comparison. Law has a moat outsourcing does not: regulation, privilege, liability, courts. A client cannot fully automate a lawyer away because the signature carries legal risk. An outsourcing provider has no equivalent statutory moat. No law says the cleanup must be done by an outside firm, and no regulator certifies it. So the squeeze on Indian IT is likely harder, not easier, than the squeeze on law. If the accountability layer is the thesis, it has to be earned commercially, through contracts, service levels, and taking liability, not assumed from a protected status that does not exist.</p>
+            <h2>5. The moat Indian IT does have</h2>
+            <p>Outsourcing does share one thing with legal work, and it is real. Providers understand an industry because they serve many clients in it, and they bring best practice from one client to the next. They also have diversity of talent across segments, which a single client's in house team does not.</p>
+            <p>That moat protects senior judgment, not the pyramid. Industry knowledge and pattern recognition across clients is exactly the accountability layer this thesis rests on. But it protects the architect who knows what good looks like in banking or retail, not the junior who learns the industry by doing the grunt work. And the moat leaks: clients absorb that best practice into their own global capability centres, which already employ 2.36 million people across 2,117 centres in India, and pay 15 to 22 percent more than services firms for the senior architects the cleanup work actually needs.</p>
+            <p>That raises the hardest question for the thesis, and it is the one a sceptical reader should ask first: why would a client not just do this in house? A large enterprise already has engineers, it already owns the systems, and it can hire the same architects its provider would send. The honest answer has three parts, and each one is a test, not a given. First, scale and cross client pattern: a provider sees the same failure mode across dozens of clients and fixes it once, while an in house team sees it once. Second, liability and ownership: a provider can be contracted to own the cleanup, with service levels and remedies, in a way an internal team cannot be. Third, breadth of legacy: most enterprises run a mix of old and new systems, and the cleanup spans all of it, which is hard to staff in house at the volume AI now generates. If any of those three fails, if the patterns are client specific, if clients will not pay for contracted liability, or if in house teams scale up, the work moves inside and the provider is left with the thinnest slice.</p>
+            <p>There is a reason clients still hire the vendor even when they have a GCC. GCCs tend to handle core product and strategic engineering, while Tier-1 vendors still hold the operational keys to decades-old legacy estates, and offer contractual SLA indemnification that an internal team cannot absorb.</p>
+            <p>So the moat will continue to exist, but it will not save the old shape of the business. It saves the top of it, and only if providers price for outcomes and take real accountability.</p>
+            <p>There is a second moat, and it is about trust, not cost. Everyone says China will take over most of the world's manufacturing, and on hardware that may be right. On enterprise software it is a different question. Enterprises still value India as a producer of enterprise solutions because they trust it with their data, their systems, and their ideas in a way they do not trust China. The risk is not capability, China has strong software capability. The risk is how easily data can be copied, how easily ideas can be taken, and whether the legal and institutional protections around them hold. Western enterprises will not hand production keys and sensitive codebases to Chinese vendors when geopolitical risk and data-sovereignty rules sit in the way. Indian providers, by contrast, operate inside Western compliance regimes, contract under English or New York governing law, and back their delivery with enforceable IP indemnities and three decades of institutional trust. That does not make Indian engineers cheaper. It makes them safer to hand the keys to, and for work that is all about owning what AI gets wrong, safety is the product.</p>
+            <h2>6. Who trains tomorrow's engineers?</h2>
+            <p>This is the strongest question in the whole project, and it deserves its own piece. If AI takes the junior work, nobody learns the craft, and in ten years there are no seniors.</p>
+            <p>Law has the identical problem. If junior associates never do document review, they never learn to spot what matters. Even Wingens admitted on Odd Lots that law firms "haven't fully figured out yet how to train people without going through that tedious work." "The tool will get better" does not train a human.</p>
+            <p>It cuts both ways for Indian IT, which is what makes it a good essay. Either Indian IT becomes the training ground by scale, the place where juniors still learn because the volume of cleanup work is so large that humans have to do some of it, or the pipeline breaks everywhere and the whole industry hits a seniority cliff at the same time.</p>
+            <p>The early evidence is not encouraging for the training ground version. TCS onboarded about 42,000 freshers across FY26, then brought in only about 24,000 in the first half of FY27 while shifting to "hiring to demand" rather than committing to a full-year intake target. The share of Infosys staff under 30 dropped from 60 percent in FY23 to 51 percent in FY26. Across the industry, the top six Indian IT firms shed 24,422 net employees over the trailing year. And the squeeze is not only at the bottom. TCS is also cutting into middle management, the layer that used to turn freshers into architects, which compresses the pyramid from both ends at once: fewer juniors coming in, and fewer managers left to train the ones who do. If the pyramid is shrinking at the bottom and thinning in the middle while the work at the top gets more demanding, someone has to explain where the next generation of architects comes from, and who pays for their training while AI does the work they used to learn on.</p>
+            <h2>7. What would prove this wrong</h2>
+            <p>A thesis that cannot be falsified is a slogan. Here are the tests I will watch over the next month.</p>
+            <p>First, revenue. TCS reports $3.1 billion annualised AI revenue, growing 19 percent quarter on quarter, but overall growth is still only 2.8 percent. Infosys is the same story: AI at 10.5 percent of revenue, up 29 percent, overall growth 1.5 percent. AI revenue is barely offsetting deflation in legacy maintenance. If AI revenue starts growing the whole company, not just offsetting decline, the cleanup thesis is working. If it does not, Indian IT is getting busier while billing less per person.</p>
+            <p>Second, hiring. If fresher intake recovers and junior hiring becomes a deliberate training investment rather than a cost to be cut, the pipeline argument has an answer. If intake keeps falling, the seniority cliff is coming.</p>
+            <p>Third, pricing. If fixed price deals with pass throughs become the norm and providers still grow margin, they have found a way to price outcomes. If margins keep compressing while volumes rise, relevance is not profitability, and the distinction matters.</p>
+            <p>Fourth, in house. If global capability centres keep growing faster than services firms and take the cleanup work inside, the accountability layer is being built by clients, not providers. That is the test that would hurt this thesis most.</p>
+            <h2>The month ahead</h2>
+            <p>This anchor lays out the thesis. The next pieces break it down, twice a week.</p>
+            <ol><li>The evidence: how much AI code is actually defective, and who is paying to fix it.</li><li>The Y2K parallel in full: what matched, what did not, and what the earnings calls say now.</li><li>The contract shape: fixed price, pass throughs, and the end of the change order engine.</li><li>The training pipeline: who trains tomorrow's engineers, lawyers, and knowledge workers.</li><li>The GCC question: clients absorbing the moat in house.</li><li>TCS, Infosys, and Wipro: what their AI revenue actually shows.</li><li>The compute cost test: long commitments, subsidy, and the true price of a token.</li><li>The verdict after a month: what survived, what did not, and what I got wrong.</li></ol>
+        </div>
+        <div class="article-back">
+            <a href="index.html" class="pivot-link">← Back to Writing</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <div class="footer-name">Prashant Roy</div>
+            <div class="footer-tagline">Manchester, UK &nbsp;·&nbsp; 2026</div>
+        </div>
+        <div class="footer-links">
+            <a href="https://linkedin.com/in/prashantroy" target="_blank">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://strava.com/athletes/1913092" target="_blank">
+                <i class="fa-brands fa-strava"></i> Strava
+            </a>
+            <a href="../pivot-lab.html">
+                <i class="fa-solid fa-flask"></i> Pivot Lab
+            </a>
+            <a href="index.html">
+                <i class="fa-solid fa-pen"></i> Writing
+            </a>
+        </div>
+        <div class="footer-copy">© 2026 Prashant Roy. All rights reserved.</div>
+    </footer>
+
+</div>
+
+<script>
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>

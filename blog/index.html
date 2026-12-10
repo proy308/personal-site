@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing | Prashant Roy</title>
+    <meta name="description" content="Notes on Indian tech and outsourcing. Not content, thinking in public.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://prashantroy.com/blog/">
+    <meta property="og:title" content="Writing | Prashant Roy">
+    <meta property="og:description" content="Notes on Indian tech and outsourcing. Not content, thinking in public.">
+    <meta property="og:image" content="https://prashantroy.com/meta-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:image" content="https://prashantroy.com/meta-image.jpg">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'Jackwrite';
+            src: url('../jackwrite-400-normal.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Jackwrite';
+            src: url('../jackwrite-700-normal.woff2') format('woff2');
+            font-weight: 700; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_normal_400.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_italic_400.woff2') format('woff2');
+            font-weight: 400; font-style: italic;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_normal_600.woff2') format('woff2');
+            font-weight: 600; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('../josefin-sans-400-normal.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('../josefin-sans-600-normal.woff2') format('woff2');
+            font-weight: 600; font-style: normal;
+        }
+
+        :root {
+            --bg:       #19191a;
+            --bg-alpha: #19191aee;
+            --base:     #9fd4df;
+            --text:     #d8eeef;
+            --text-dim: #7ea8b0;
+            --rule:     #fafafa18;
+            --dotted:   #fafafa28;
+            --body:     'Jackwrite', Georgia, serif;
+            --head:     'Overused Grotesk', sans-serif;
+            --label:    'Josefin Sans', sans-serif;
+            --max:      760px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            background-image: url('../groovepaper.png');
+            background-size: 300px;
+            color: var(--text);
+            font-family: var(--body);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 100;
+            background-color: var(--bg-alpha);
+            background-image: url('../groovepaper.png');
+            background-size: 300px;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--base);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-bracket {
+            font-family: var(--body);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.3;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .nav-links a {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--base); }
+
+        /* HERO */
+        .hero {
+            padding-top: 136px;
+            padding-bottom: 56px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .hero-kicker {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.1;
+            color: var(--base);
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-bio {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        .hero-bio strong { color: var(--base); font-weight: 700; }
+
+        /* SECTIONS */
+        .section {
+            padding: 52px 0;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 36px;
+            padding-bottom: 14px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .section-num {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: var(--text-dim);
+        }
+
+        .section-title {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--base);
+        }
+
+        /* ARC */
+        .arc-entry {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px dotted var(--dotted);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .arc-entry.visible { opacity: 1; transform: translateY(0); }
+
+        .arc-year {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            padding-top: 3px;
+            line-height: 1.5;
+        }
+
+        .arc-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 4px;
+        }
+
+        .arc-logo {
+            width: 20px; height: 20px;
+            object-fit: contain;
+            border-radius: 3px;
+            background: rgba(159,212,223,0.07);
+            padding: 2px;
+            border: 1px solid var(--dotted);
+            flex-shrink: 0;
+        }
+
+        .arc-logo-fallback {
+            width: 20px; height: 20px;
+            border-radius: 3px;
+            background: rgba(159,212,223,0.07);
+            border: 1px solid var(--dotted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            flex-shrink: 0;
+            letter-spacing: 0.03em;
+        }
+
+        .arc-org {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--base);
+        }
+
+        .arc-role {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .arc-desc {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* PIVOT */
+        .pivot-block {
+            border: 1px dotted var(--dotted);
+            padding: 36px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pivot-block::after {
+            content: '[ SPL ]';
+            position: absolute;
+            right: 28px; top: 20px;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: var(--rule);
+        }
+
+        .pivot-kicker {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--base);
+            margin-bottom: 10px;
+        }
+
+        .pivot-block h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--text);
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .pivot-block p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 22px;
+        }
+
+        .pivot-link {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--base);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--base);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+        .pivot-link:hover { opacity: 0.65; }
+
+        /* RUNNING */
+        .strava-wrap { display: flex; flex-direction: column; gap: 14px; }
+
+        .strava-context {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* WRITING */
+        .writing-soon {
+            border: 1px dotted var(--dotted);
+            padding: 36px;
+            text-align: center;
+        }
+
+        .ws-kicker {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .writing-soon h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .writing-soon p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            max-width: 340px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 44px 0 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-name {
+            font-family: var(--head);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--base);
+        }
+
+        .footer-tagline {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: color 0.15s;
+        }
+        .footer-links a:hover { color: var(--base); }
+
+        .footer-copy {
+            width: 100%;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: var(--rule);
+            padding-top: 20px;
+            border-top: 1px dotted var(--dotted);
+        }
+
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 560px) {
+            .nav-bracket { display: none; }
+            .nav-links { flex-direction: row; gap: 14px; }
+            .arc-entry { grid-template-columns: 52px 1fr; }
+            .pivot-block { padding: 24px 20px; }
+            .pivot-block::after { display: none; }
+            footer { flex-direction: column; }
+            .footer-links { align-items: flex-start; }
+        }
+    
+        /* ARTICLE */
+        .article {
+            padding-top: 136px;
+            padding-bottom: 56px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .article-kicker {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .article h1 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.1;
+            color: var(--base);
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .article-date {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 36px;
+        }
+
+        .article-body h2 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--base);
+            margin: 44px 0 16px;
+            line-height: 1.3;
+        }
+
+        .article-body p {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .article-body ol {
+            margin: 0 0 18px 22px;
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .article-body ol li { margin-bottom: 10px; }
+
+        .article-back {
+            margin-top: 44px;
+            padding-top: 24px;
+            border-top: 1px dotted var(--dotted);
+        }
+
+        /* BLOG INDEX */
+        .blog-entry {
+            padding: 24px 0;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .blog-date {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .blog-entry h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .blog-entry h3 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .blog-entry h3 a:hover { color: var(--base); }
+
+        .blog-entry p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-name">Prashant Roy</a>
+        <div class="nav-right">
+            <span class="nav-bracket">[[&#10;[</span>
+            <div class="nav-links">
+                <a href="../index.html#arc">Career</a>
+                <a href="../index.html#running">Running</a>
+                <a href="../pivot-lab.html">Pivot Lab</a>
+                <a href="index.html">Writing</a>
+            </div>
+            <span class="nav-bracket">]]&#10;]</span>
+        </div>
+    </div>
+</nav>
+
+<div class="wrap">
+
+    <!-- BLOG -->
+    <div class="hero">
+        <div class="hero-kicker">04 &nbsp;·&nbsp; Writing</div>
+        <h1>Writing</h1>
+        <p class="hero-bio">Notes on Indian tech and outsourcing. Not content — thinking in public.</p>
+    </div>
+
+    <div class="section">
+        <div class="blog-entry fade-up">
+            <div class="blog-date">10 December 2026</div>
+            <h3><a href="the-y2ai-cleanup.html">The Y2AI Cleanup</a></h3>
+            <p>Indian IT wins if it becomes the accountability layer for AI output.</p>
+            <a href="the-y2ai-cleanup.html" class="pivot-link">Read the essay →</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <div class="footer-name">Prashant Roy</div>
+            <div class="footer-tagline">Manchester, UK &nbsp;·&nbsp; 2026</div>
+        </div>
+        <div class="footer-links">
+            <a href="https://linkedin.com/in/prashantroy" target="_blank">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://strava.com/athletes/1913092" target="_blank">
+                <i class="fa-brands fa-strava"></i> Strava
+            </a>
+            <a href="../pivot-lab.html">
+                <i class="fa-solid fa-flask"></i> Pivot Lab
+            </a>
+            <a href="index.html">
+                <i class="fa-solid fa-pen"></i> Writing
+            </a>
+        </div>
+        <div class="footer-copy">© 2026 Prashant Roy. All rights reserved.</div>
+    </footer>
+
+</div>
+
+<script>
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
