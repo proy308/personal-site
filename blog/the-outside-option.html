@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Outside Option | Prashant Roy</title>
+    <meta name="description" content="Indian cricket players have no outside option, no union, and no claim on the pool. The case for an NBA-style settlement.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://prashantroy.com/blog/the-outside-option.html">
+    <meta property="og:title" content="The Outside Option | Prashant Roy">
+    <meta property="og:description" content="Indian cricket players have no outside option, no union, and no claim on the pool. The case for an NBA-style settlement.">
+    <meta property="og:image" content="https://prashantroy.com/meta-image.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:image" content="https://prashantroy.com/meta-image.jpg">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @font-face {
+            font-family: 'Jackwrite';
+            src: url('../jackwrite-400-normal.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Jackwrite';
+            src: url('../jackwrite-700-normal.woff2') format('woff2');
+            font-weight: 700; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_normal_400.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_italic_400.woff2') format('woff2');
+            font-weight: 400; font-style: italic;
+        }
+        @font-face {
+            font-family: 'Overused Grotesk';
+            src: url('../overused-grotesk_normal_600.woff2') format('woff2');
+            font-weight: 600; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('../josefin-sans-400-normal.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('../josefin-sans-600-normal.woff2') format('woff2');
+            font-weight: 600; font-style: normal;
+        }
+
+        :root {
+            --bg:       #19191a;
+            --bg-alpha: #19191aee;
+            --base:     #9fd4df;
+            --text:     #d8eeef;
+            --text-dim: #7ea8b0;
+            --rule:     #fafafa18;
+            --dotted:   #fafafa28;
+            --body:     'Jackwrite', Georgia, serif;
+            --head:     'Overused Grotesk', sans-serif;
+            --label:    'Josefin Sans', sans-serif;
+            --max:      760px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            background-image: url('../groovepaper.png');
+            background-size: 300px;
+            color: var(--text);
+            font-family: var(--body);
+            font-size: 1.05rem;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 100;
+            background-color: var(--bg-alpha);
+            background-image: url('../groovepaper.png');
+            background-size: 300px;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--base);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-bracket {
+            font-family: var(--body);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.3;
+            white-space: pre;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .nav-links a {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--base); }
+
+        /* HERO */
+        .hero {
+            padding-top: 136px;
+            padding-bottom: 56px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .hero-kicker {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.1;
+            color: var(--base);
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-bio {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        .hero-bio strong { color: var(--base); font-weight: 700; }
+
+        /* SECTIONS */
+        .section {
+            padding: 52px 0;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 36px;
+            padding-bottom: 14px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .section-num {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: var(--text-dim);
+        }
+
+        .section-title {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--base);
+        }
+
+        /* ARC */
+        .arc-entry {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px dotted var(--dotted);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .arc-entry.visible { opacity: 1; transform: translateY(0); }
+
+        .arc-year {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            padding-top: 3px;
+            line-height: 1.5;
+        }
+
+        .arc-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 4px;
+        }
+
+        .arc-logo {
+            width: 20px; height: 20px;
+            object-fit: contain;
+            border-radius: 3px;
+            background: rgba(159,212,223,0.07);
+            padding: 2px;
+            border: 1px solid var(--dotted);
+            flex-shrink: 0;
+        }
+
+        .arc-logo-fallback {
+            width: 20px; height: 20px;
+            border-radius: 3px;
+            background: rgba(159,212,223,0.07);
+            border: 1px solid var(--dotted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            flex-shrink: 0;
+            letter-spacing: 0.03em;
+        }
+
+        .arc-org {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--base);
+        }
+
+        .arc-role {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .arc-desc {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* PIVOT */
+        .pivot-block {
+            border: 1px dotted var(--dotted);
+            padding: 36px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pivot-block::after {
+            content: '[ SPL ]';
+            position: absolute;
+            right: 28px; top: 20px;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            color: var(--rule);
+        }
+
+        .pivot-kicker {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--base);
+            margin-bottom: 10px;
+        }
+
+        .pivot-block h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--text);
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .pivot-block p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 22px;
+        }
+
+        .pivot-link {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--base);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--base);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+        .pivot-link:hover { opacity: 0.65; }
+
+        /* RUNNING */
+        .strava-wrap { display: flex; flex-direction: column; gap: 14px; }
+
+        .strava-context {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* WRITING */
+        .writing-soon {
+            border: 1px dotted var(--dotted);
+            padding: 36px;
+            text-align: center;
+        }
+
+        .ws-kicker {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .writing-soon h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .writing-soon p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            max-width: 340px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 44px 0 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-name {
+            font-family: var(--head);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--base);
+        }
+
+        .footer-tagline {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: color 0.15s;
+        }
+        .footer-links a:hover { color: var(--base); }
+
+        .footer-copy {
+            width: 100%;
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: var(--rule);
+            padding-top: 20px;
+            border-top: 1px dotted var(--dotted);
+        }
+
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 560px) {
+            .nav-bracket { display: none; }
+            .nav-links { flex-direction: row; gap: 14px; }
+            .arc-entry { grid-template-columns: 52px 1fr; }
+            .pivot-block { padding: 24px 20px; }
+            .pivot-block::after { display: none; }
+            footer { flex-direction: column; }
+            .footer-links { align-items: flex-start; }
+        }
+    
+        /* ARTICLE */
+        .article {
+            padding-top: 136px;
+            padding-bottom: 56px;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .article-kicker {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .article h1 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            line-height: 1.1;
+            color: var(--base);
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .article-date {
+            font-family: var(--label);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 36px;
+        }
+
+        .article-body h2 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--base);
+            margin: 44px 0 16px;
+            line-height: 1.3;
+        }
+
+        .article-body p {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .article-body ol {
+            margin: 0 0 18px 22px;
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .article-body ol li { margin-bottom: 10px; }
+
+        .article-back {
+            margin-top: 44px;
+            padding-top: 24px;
+            border-top: 1px dotted var(--dotted);
+        }
+
+        /* BLOG INDEX */
+        .blog-entry {
+            padding: 24px 0;
+            border-bottom: 1px dotted var(--dotted);
+        }
+
+        .blog-date {
+            font-family: var(--label);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .blog-entry h3 {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .blog-entry h3 a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .blog-entry h3 a:hover { color: var(--base); }
+
+        .blog-entry p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-name">Prashant Roy</a>
+        <div class="nav-right">
+            <span class="nav-bracket">[[&#10;[</span>
+            <div class="nav-links">
+                <a href="../index.html#arc">Career</a>
+                <a href="../index.html#running">Running</a>
+                <a href="../pivot-lab.html">Pivot Lab</a>
+                <a href="index.html">Writing</a>
+            </div>
+            <span class="nav-bracket">]]&#10;]</span>
+        </div>
+    </div>
+</nav>
+
+<div class="wrap">
+
+    <!-- ARTICLE -->
+    <div class="article">
+        <div class="article-kicker">Writing</div>
+        <h1>The Outside Option</h1>
+        <div class="article-date">18 December 2026</div>
+        <div class="article-body">
+            <p>On 16 December, the day of the IPL mini-auction in Goa, BCCI secretary Devajit Saikia said of overseas players who had withdrawn from IPL contracts at the last moment: there is no concept of retiring from the IPL, and their doors to the IPL and BCCI assignments are closed forever. The same day, Mumbai Indians bought Matheesha Pathirana for Rs 28 crore. Pathirana will not receive Rs 28 crore. The rules cap an overseas player&#x27;s mini-auction fee at the lower of the highest retention price, Rs 18 crore, or the highest price at the preceding mega auction, Rs 27 crore, so Rs 10 crore of Mumbai&#x27;s bid is deposited with the BCCI for players&#x27; welfare. Mumbai&#x27;s purse is debited the full amount.</p>
+            <p>Pathirana is Sri Lankan. He has an outside option, and he chose the IPL. His case proves nothing about hardship. What it proves is who captures the surplus and who decides on exit. The cap has a stated purpose, and it is not absurd: mini-auctions are easy to game, and the rule removes the incentive to skip the mega auction and chase scarcity prices. But the surplus goes neither to the player nor to a fund the players govern. It goes to the board, under arrangements with no published governance or disbursement breakdown that I could find.</p>
+            <p>That is why the argument about player pay misses the point. Sam Billings posted on 30 November that IPL players receive 8 to 10 percent of league revenue, then deleted the post; Michael Vaughan backed him. R. Ashwin countered that the share is about 15 percent, rising to 20. Lalit Modi replied that the 2026 compensation ceiling, Rs 1,510 crore, is about 15.6 percent of annualised media rights, and that per match, at an identical hypothetical salary, the IPL pays several times the NBA. Modi also said he has no objection to a constructive players&#x27; association. All of them are arguing about a percentage. The percentage is not the problem. Indian players have no outside option, no union, and no claim on the pool their labour fills. Fix those three and the percentage takes care of itself. Leave them, and any percentage the board offers is a gift it can revoke.</p>
+            <p>This piece argues for an NBA-style settlement: a defined revenue pool with a negotiated player share, a recognised players&#x27; association, free agency in place of the auction, an end to the ban on Indian men playing foreign T20 leagues, central contracts replaced by marquee availability agreements, and internationals reorganised the FIBA way, a World Cup as festival, marquee series as heritage, the rest allowed to end. Two concessions upfront. This is a normative argument, not a prediction; nothing forces the BCCI to volunteer. And it is a direction of travel over years, not an overnight flip. The claim is narrower and stronger than inevitability: the current structure extracts rent from players and smaller boards, is already failing both, and the alternative is known, tested, and in plain sight in American sport.</p>
+            <h2>1. The monopsony of the outside option</h2>
+            <p>Call the BCCI a monopsony and a defender will point at the auction, where ten franchises bid Rishabh Pant up to Rs 27 crore, and ask what kind of monopsony pays that. The defender is right about the auction and wrong about the system. The IPL is a competitive bidding market for wages. What the BCCI monopolises is the outside option. The value of an outside option is leverage, not usage. Ashwin&#x27;s point that in 99 percent of cases NBA players do not play outside the NBA proves the opposite of what he intends: they do not need to, because the option disciplines the employer anyway.</p>
+            <p>An Indian man who wants to play in a foreign T20 league must first retire from all Indian cricket, including the IPL. The clearest official statement is a Lok Sabha answer from 20 December 2018, relaying BCCI guidelines: registered men are allowed to participate only in ICC-approved multi-day and one-day foreign tournaments, and not in foreign T20 tournaments, while Indian women are allowed to also participate in foreign T20 leagues. The same answer listed permissions for Ishant Sharma, Cheteshwar Pujara, Ashwin and Murali Vijay in county cricket, and for Harmanpreet Kaur and Smriti Mandhana in the Kia League and the Big Bash. The asymmetry is not a drafting error. It is policy, stated to Parliament.</p>
+            <p>Enforcement is not theoretical. Pravin Tambe was bought by Kolkata Knight Riders for Rs 20 lakh in December 2019, then ruled ineligible for IPL 2020 because he had played in the T10 League in the UAE without retiring. IPL chairman Brijesh Patel explained the doctrine in one sentence: he will not be allowed, otherwise we have to allow everyone. Patel added that each player needs a no-objection certificate from the BCCI and his state association even for the permitted formats. Tambe played in the Caribbean Premier League later in 2020, after retiring again. The offence was not playing abroad. The offence was playing abroad and then coming back.</p>
+            <p>Central contracts complete the system: the contract buys exclusivity and availability, the ban enforces it. In February 2026 the BCCI abolished Grade A+, leaving Grade A, held by Shubman Gill, Jasprit Bumrah and Ravindra Jadeja, on top, amounts undisclosed. The stated reason is fair as far as it goes: Saikia said eligible players now play one format, the criteria are not fulfilled, and there is no heartburn. Bumrah, the only all-format player left, tests that reason, and March 2026 reports said the board was considering compensating him for the reported Rs 2 crore gap between A+ at about Rs 7 crore and Grade A at about Rs 5 crore. Consideration is the operative word. Compensation by discretion is not compensation by right.</p>
+            <p>And there is no counterparty. The Indian Cricketers&#x27; Association, incorporated in July 2019 after the Lodha reforms, is a retired players&#x27; body. Its own memorandum gives it a remit to negotiate with the BCCI for the best commercial terms for players, provided that the company will not be and act as a trade union. A negotiating remit without a union, for players who have already retired, is not a counterparty. India and Pakistan remain the only two major cricket countries without a WCA-affiliated active players&#x27; association, as the World Cricketers&#x27; Association&#x27;s chief put it again this month.</p>
+            <p>Pant&#x27;s trade shows what consent means inside this system. In June 2026 Delhi Capitals reacquired him at a revised league fee of Rs 15 crore, down from the Rs 27 crore Lucknow paid at the 2025 mega auction, with Kuldeep Yadav moving the other way at Rs 13.5 crore. BCCI rules required Pant&#x27;s signed consent form before the trade could proceed; refusal would have blocked it. That consent is real. It is also the only check in a system where the selling franchise decides whether to make a player available, the consenting player does not choose his destination, his share of any negotiated fee increase is capped at 50 percent with the remainder to the selling franchise, and reporting cannot even establish whether the revised fee reduced Pant&#x27;s own earnings or the selling franchise covered the difference. Consent without an outside option is a choice between options someone else sets.</p>
+            <p>Finally, the salary cap is a fixed number set by the Governing Council, Rs 146 crore per team in 2025 rising to Rs 157 crore in 2027 including match fees, per the IPL&#x27;s September 2024 advisory. It is not a share. If media rights double, players get the pre-announced increment and owners and the board keep the upside. If rights fall, the cap can be revisited. The cap is a ceiling the board sets, not a claim the players hold.</p>
+            <h2>2. The share, honestly stated</h2>
+            <p>NBA players are guaranteed 49 to 51 percent of Basketball Related Income under the 2023 collective bargaining agreement, enforced by escrow. That is not generosity. It is the product of a union, litigation, strikes and lockouts over fifty years, and it defines the pool before arguing about the split.</p>
+            <p>The IPL figure depends on the denominator. Modi&#x27;s 15.6 percent is a ceiling, not payroll, over media rights alone, excluding title sponsorship and local revenue; to his credit, his statement carries those caveats. Billings&#x27; 8 to 10 percent and Ashwin&#x27;s 15 percent state no method. On stated assumptions, public data support roughly 8 to 10 percent of external ecosystem revenue, central media and sponsorship plus local income, on estimated payroll; about 12.6 percent on the 2026 cap ceiling against the same denominator; high teens only against narrower denominators excluding the half of the central pool the BCCI retains. The audited share is unknown because payroll, production costs, other sponsorship and local revenue are estimated or undisclosed. That opacity is the argument. A share that cannot be stated from public data is a share nobody negotiated.</p>
+            <p>Modi&#x27;s per-match comparison is his strongest point and deserves a straight answer. At an identical hypothetical US$2 million salary, he calculates US$142,857 per IPL match against US$24,390 per NBA game. The arithmetic is right and the comparison is a denominator trick. Per-match pay is high precisely because the player can work about ten weeks, and the ban blocks most of the other forty-two. The short season is itself a product of the international calendar, a point Modi makes better than anyone: he argued in April 2026 that holding the IPL to about 74 matches instead of 94 home-and-away costs roughly Rs 2,400 crore a year in media value. A league-first calendar is a longer season, more inventory, and a stronger share argument, not a weaker one. Ashwin&#x27;s arena point, that NBA franchises have their own stadiums and merchandise while Indian merchandising is weaker, is an argument about what belongs in the denominator. The ecosystem denominator above already includes local franchise revenue. It does not rescue the percentage; it defines it.</p>
+            <p>The World Cricketers&#x27; Association estimates 10.5 percent of global cricket revenue reaches players and 83 percent is shared between three countries. That is advocacy modelling, not audited accounts, and should be labelled as such. It is also roughly the right order of magnitude.</p>
+            <p>The argument does not need the exact percentage. It needs one fact nobody disputes: the BCCI already pools central revenue and shares it with franchises, retaining about half of media fees after production costs and distributing most of the remainder equally. For the women&#x27;s league it went further: 80 percent of WPL media revenue goes to the five franchises for the first five years of the deal. Pooling exists. Revenue sharing exists, on terms the board sets alone. The only party without a claim on the pool is the party the audience pays to watch.</p>
+            <h2>3. Bilaterals cannot save the old model</h2>
+            <p>The defence of the current structure usually ends with international cricket: the calendar must stay because smaller boards depend on it. The dependence is real. The conclusion does not follow, because the calendar no longer pays them.</p>
+            <p>Cricket South Africa&#x27;s chief executive Pholetsi Moseki told ESPNcricinfo in 2022, while forfeiting World Cup qualifying ODIs to launch SA20: you only make money when you play India; in the pre-Covid year, in 2019, we hosted England and Australia and we still made a loss. Moseki was justifying a decision already taken, so treat the quote as a negotiating position as well as evidence. Then check the sales record. Bangladesh versus Zimbabwe Tests in April 2025 attracted no broadcast bidders; state television aired the series free. An advertising market crisis confounds that example, as the agency that declined to bid said at the time. But Ireland converted a home Test against Bangladesh to a T20I in December 2019 because hosting would cost over a million euros with little revenue expected, and one short India white-ball tour earned Sri Lanka US$14.5 million in 2021. The pattern is not one bad auction. It is a market that pays for India, pays something for England and Australia, and does not pay for the rest.</p>
+            <p>So smaller boards live on ICC distributions, which is to say on World Cup revenue, which is to say mostly on Indian audiences. India takes 38.5 percent of the ICC pool, about US$230 million a year for 2024 to 2027, with the model under review. One analysis of Zimbabwe Cricket&#x27;s audited annual reports puts direct ICC distributions at over 90 percent of revenue in each of 2019, 2020 and 2021, falling to about three quarters in 2022 as television income returned. These boards are sustained by a transfer, and the transfer is already failing to make them competitive or solvent. Keeping unsellable series to justify the transfer is the worst of both worlds: players&#x27; careers spent on inventory nobody buys, and the subsidy still does not work.</p>
+            <h2>4. The alternative: NBA economics, FIBA internationals</h2>
+            <p>The NBA is the right model for the league and FIBA for internationals, with one correction. FIBA&#x27;s starless qualifiers exist because of a calendar agreement the NBA controls. The United States&#x27; November 2025 qualifying roster contained zero active NBA players; its 2023 World Cup squad had zero All-NBA players and finished fourth; its Paris 2024 Olympic squad had eight and won gold. That tiering is the design, not a failure of it. The league is the product, the World Cup is the festival, and stars choose the festival because it is scarce. Cricket should copy the arrangement consciously: it is the league&#x27;s settlement, not the federation&#x27;s gift.</p>
+            <p>Applied to cricket: a T20 World Cup and an ODI World Cup or Champions Trophy every four years, qualification pathways that do not require stars, and marquee Tests only, the Ashes, India against Australia, India against England, possibly South Africa where they pay. Scarcity pricing is the mechanism: fewer series, each an event, rights at a premium instead of the peanuts non-India Test rights fetch now. A calendar authority decides marquee status on published criteria, because every board will claim its series qualifies, and protected windows guarantee the best players are available.</p>
+            <p>The minimum viable international game is eight to ten nations on that cycle. FIBA&#x27;s 2025 consolidated statements show CHF 132.9 million of revenue and CHF 24.2 million of development activity spending, of which CHF 5.8 million is direct federation funding across 212 federations. A FIBA-style ICC will not replace smaller boards&#x27; income, and pretending otherwise is how the current model sustains itself. If the game wants Zimbabwe, Ireland or a future Spain to exist, the money must come from the league economy that generates it, through a solidarity mechanism inside the model, not from bilateral series nobody watches.</p>
+            <p>One definitional choice determines everything else: what is in the pool. League revenue is one pool. National-team revenue, ICC distributions and bilateral rights, is another. The BCCI owns the India team&#x27;s commercial rights; the player owns his labour and personal rights; value in an India shirt is jointly produced. A serious settlement gives players a negotiated share of each pool and argues about the two numbers separately. Conflating them is how boards keep both.</p>
+            <p>And the ban goes, replaced by a window rule. Broadcasters paid Rs 48,390 crore for the 2023 to 2027 IPL cycle for a March to May window. The Big Bash, SA20, ILT20, Major League Cricket and the Hundred run in other months. Protecting the IPL window protects everything broadcasters bought. What a categorical ban protects beyond the window is the denial of Indian talent to rival leagues. That is a real BCCI interest and I concede it. It is also labour-market control, and should be defended as such, in the open, rather than dressed up as broadcast protection. Two facts weaken the free-riding defence. Indian women already play foreign T20 leagues with explicit permission, and the WPL has not collapsed. And the foreign leagues are already substantially IPL-owned: all six SA20 teams, three of six in the ILT20, four of six operator interests in Major League Cricket, and four of eight teams in the Hundred are held by IPL franchise groups; only the Big Bash has none. Lifting the ban lets the same owners monetise their assets year-round. The value is not exported to strangers. It is exported to Reliance, to CSK, to the Knight Riders, already waiting for players they are not allowed to sign.</p>
+            <h2>5. Institutions, not percentages</h2>
+            <p>Revenue share without institutions is a gift, and gifts get revoked, as Grade A+ and the Pathirana surplus both show. Five institutions, in order.</p>
+            <p>First, a recognised players&#x27; association with collective bargaining, replacing the Lodha settlement that a players&#x27; body must not act as a union. Everything else is downstream of a counterparty existing.</p>
+            <p>Second, a defined revenue pool, cricket&#x27;s Basketball Related Income, external money only, audited, league and national pools separated, with a negotiated player share of each. The percentage is a negotiation. The definition is where the money is.</p>
+            <p>Third, free agency, or at minimum a published formula for trade terms. Consent already exists; what does not is any player say over destination, any uncapped share of a fee increase, or any published rule for what refusal costs. Consent mandatory and every other term set by franchises and the board is not a market. It is permission.</p>
+            <p>Fourth, a development levy, because franchises develop nobody and boards fund the pathway. Five percent of gross central revenue, media plus title sponsorship alone, is roughly Rs 500 crore a year. Put it in an escrow trust governed jointly by league, players&#x27; association and a neutral fiduciary, audited against the pool, half distributed by registered players and matches, half as solidarity and training payments to whoever developed each player in a league eleven, deducted before owners are paid and carved from board and owners&#x27; shares, not the player pool. FIFA&#x27;s solidarity system is the precedent, applied as a condition of league licence. This is also where Test skills get developed: first-class cricket funded explicitly, not cross-subsidised by a calendar that no longer pays.</p>
+            <p>Fifth, a calendar authority that sets league, World Cup and marquee windows and publishes the criteria for marquee status.</p>
+            <p>Central contracts are then replaced, not simply abolished. England is the counter-example and should be faced: facing franchise pull, the ECB lengthened central contracts to multi-year deals from October 2023, kept availability under its control, formalised NOC refusal powers from June 2026, and did it negotiated with a recognised players&#x27; association. That is what a board does when players have a counterparty and somewhere else to go. India has neither, which is why its contract buys exclusivity cheaply instead of availability dearly. In a league-first settlement, marquee availability is bought explicitly, with insurance, load clauses and release windows negotiated rather than imposed. Protecting Jasprit Bumrah does not require barring every uncapped domestic cricketer from four weeks in Cape Town in the off-season. It requires insurance, a purchasable product, not a ban.</p>
+            <h2>6. The honest costs</h2>
+            <p>Format fragmentation is the hardest problem. Basketball is one format; cricket is three. A league-first T20 model cannot carry Test cricket outside the marquee series, and outside England, Australia and India it probably cannot carry it at all. Test cricket becomes an elite, scarce, premium product or it exits. That is a real loss, named plainly. The counter is that the current model produces the same outcome slowly, with worse economics: a Test calendar where most series lose money is not preserving Test cricket, it is spending its remaining prestige.</p>
+            <p>The pipeline is the second cost. Boards fund age-group and first-class cricket; franchises sign finished products. The levy answers this in design and may fail in practice, because a levy is capturable, and the welfare fund that absorbed Pathirana&#x27;s Rs 10 crore is the evidence. Why would the board agree to an escrow it does not control? Voluntarily, it would not. Nor should state associations be forgotten: an NOC needs the state association as well as the BCCI, and associations dependent on central distributions are veto players in any settlement that moves money from board to players. That is the forcing problem, and it applies to every institution above.</p>
+            <p>Recent movement runs against this argument. Grade A+ was abolished. The cap routes surplus to the board. In June 2026 the apex council contemplated at least five years&#x27; cooling-off before a retired player who plays an overseas league could return to Indian cricket in any capacity, preliminary, not enacted, but tightening. Media Partners Asia forecasts 2028 to 2032 rights flat at about US$5.4 billion on its own measure, possibly domestic only, with modelled losses of US$1.8 to 2.0 billion this cycle; a forecast assuming a 94-match season the BCCI has not announced, not a result. Saikia told PTI in November 2026 that 12-team expansion had not been discussed formally or informally. No new inventory, no new teams, no disclosed share. The monopsony is profitable and stable, which is why it will not reform itself.</p>
+            <h2>7. What forces change, and what to watch</h2>
+            <p>Institutions in American sport were not designed; they were extracted, by litigation, strikes, lockouts, and players with somewhere else to go. Indian players have nowhere else to go, by rule. Forcing mechanisms, in order of plausibility: a rival global league offering multi-year contracts above IPL top values, the LIV Golf route; the 2028 rights reset, though owners will push for inventory, not player share; statutory regulation; litigation by a fringe or retired player; and, last, star unionisation, possible only after something else gives players independent income. Broadcasters will not help. They pay for scarcity.</p>
+            <p>On litigation, precision matters. The Supreme Court held in Zee Telefilms in 2005 that the BCCI is not State under Article 12, so a direct Article 14 challenge to the men-barred, women-permitted asymmetry has no easy door. In BCCI v Cricket Association of Bihar in 2015 it held the board discharges public functions and is amenable to High Court writ jurisdiction under Article 226. No court has tested that route against a refusal to let a player work elsewhere. The Competition Commission has held the BCCI dominant before, in Barmi, but the market there was league organisation, not player services. The asymmetry is the strongest comparative argument a plaintiff has. It runs through Article 226 first, and anyone who calls it a clean target has not read Zee.</p>
+            <p>My rough odds by 2032, my bets, not modelling: a recognised players&#x27; association with collective bargaining, one in ten. Indian men permitted in at least one foreign T20 league without retiring, one in five, the most likely crack in the wall. A disclosed, negotiated revenue share, one in twenty. A rival league forcing the issue, under one in ten. Anyone who tells you this is inevitable is selling something. Anyone who tells you it is impossible has to explain the women, the window, and the welfare fund.</p>
+            <p>The tests I will watch are hard to game. Not a percentage, which expansion and cap growth can deliver with zero reform, but a disclosed, negotiated share with a published pool definition. Not rights in dollars, which exchange rates can flatter, but rupees per season against the current Rs 9,678 crore. Not welfare statements, but an NOC granted to a non-contracted Indian man for a foreign T20 league, or a Competition Commission or High Court filing naming the ban. If the 2028 reset passes with rights held, the ban intact and no player body recognised, the predictive version of this thesis is dead and only the normative one remains. I would rather know that than not.</p>
+            <p>Cricket&#x27;s money is made by a league, its prestige by a handful of national fixtures, and its calendar by habit. The players who create the value have no claim on the pool, no union, and no right to sell their labour elsewhere, in a structure Parliament was told about in 2018 and nobody has seriously challenged since. The NBA settlement took fifty years and several work stoppages. Cricket does not need to repeat the timeline. It needs to start moving in that direction, instead of doubling down on a structure whose main achievement is that a Rs 28 crore bid can leave the player Rs 10 crore short and nobody at the table finds it remarkable.</p>
+        </div>
+        <div class="article-back">
+            <a href="index.html" class="pivot-link">← Back to Writing</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <div class="footer-name">Prashant Roy</div>
+            <div class="footer-tagline">Manchester, UK &nbsp;·&nbsp; 2026</div>
+        </div>
+        <div class="footer-links">
+            <a href="https://linkedin.com/in/prashantroy" target="_blank">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://strava.com/athletes/1913092" target="_blank">
+                <i class="fa-brands fa-strava"></i> Strava
+            </a>
+            <a href="../pivot-lab.html">
+                <i class="fa-solid fa-flask"></i> Pivot Lab
+            </a>
+            <a href="index.html">
+                <i class="fa-solid fa-pen"></i> Writing
+            </a>
+        </div>
+        <div class="footer-copy">© 2026 Prashant Roy. All rights reserved.</div>
+    </footer>
+
+</div>
+
+<script>
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
