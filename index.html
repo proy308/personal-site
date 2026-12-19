@@ -1,733 +1,897 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prashant Roy</title>
-    <meta name="description" content="Commercial deal strategist at AWS. Alumnus of UChicago Law and NALSAR. Long-distance runner. Founder of the Strategic Pivot Lab.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://prashantroy.com/">
-    <meta property="og:title" content="Prashant Roy">
-    <meta property="og:description" content="Commercial deal strategist. Long-distance runner. Pivot Lab founder.">
-    <meta property="og:image" content="https://prashantroy.com/meta-image.jpg">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:image" content="https://prashantroy.com/meta-image.jpg">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Prashant Roy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#08090a;
+    --bg-2:#0c0d0e;
+    --panel:#101112;
+    --panel-2:#141516;
+    --hover:#191a1b;
+    --border:rgba(255,255,255,.08);
+    --border-strong:rgba(255,255,255,.14);
+    --text:#f7f8f8;
+    --text-2:#d0d6e0;
+    --muted:#8a8f98;
+    --faint:#62666d;
+    --accent:#5e6ad2;
+    --accent-soft:#828fff;
+    --green:#4cb782;
+    --amber:#e2b93d;
+    --radius:12px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:rgba(94,106,210,.45)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2rem}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(8,9,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:60px}
+  .wordmark{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+  .wordmark .mark{
+    width:20px;height:20px;border-radius:50%;flex:none;
+    background:
+      repeating-linear-gradient(115deg,transparent 0 3px,var(--bg) 3px 4.5px),
+      linear-gradient(180deg,#fff,#c9ccd1);
+  }
+  .nav-links{display:flex;gap:26px;margin-left:auto}
+  .nav-links a{font-size:14px;color:var(--text-2);padding:8px 2px;transition:color .15s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{display:flex;align-items:center;gap:10px;margin-left:6px}
+  .kbd-btn{
+    display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;
+    border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:13px;
+    background:rgba(255,255,255,.03);transition:border-color .15s,color .15s;
+  }
+  .kbd-btn:hover{border-color:var(--border-strong);color:var(--text-2)}
+  .kbd-btn kbd{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;
+    border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .btn-white{background:#f7f8f8;color:#08090a}
+  .btn-white:hover{background:#fff}
+  .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);border-color:var(--border-strong)}
+  .btn-sm{height:32px;padding:0 14px;font-size:13.5px}
 
-    <style>
-        @font-face {
-            font-family: 'Jackwrite';
-            src: url('jackwrite-400-normal.woff2') format('woff2');
-            font-weight: 400; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Jackwrite';
-            src: url('jackwrite-700-normal.woff2') format('woff2');
-            font-weight: 700; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Overused Grotesk';
-            src: url('overused-grotesk_normal_400.woff2') format('woff2');
-            font-weight: 400; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Overused Grotesk';
-            src: url('overused-grotesk_italic_400.woff2') format('woff2');
-            font-weight: 400; font-style: italic;
-        }
-        @font-face {
-            font-family: 'Overused Grotesk';
-            src: url('overused-grotesk_normal_600.woff2') format('woff2');
-            font-weight: 600; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Josefin Sans';
-            src: url('josefin-sans-400-normal.woff2') format('woff2');
-            font-weight: 400; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Josefin Sans';
-            src: url('josefin-sans-600-normal.woff2') format('woff2');
-            font-weight: 600; font-style: normal;
-        }
+  /* ---------- Hero ---------- */
+  .hero{padding:104px 0 72px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-40% -20% auto;height:640px;pointer-events:none;
+    background:radial-gradient(560px 320px at 32% 0%,rgba(94,106,210,.16),transparent 70%);
+  }
+  .hero .wrap{position:relative}
+  .hero h1{
+    margin:0;max-width:780px;
+    font-size:clamp(42px,6.2vw,68px);line-height:1.04;font-weight:600;letter-spacing:-.032em;
+  }
+  .hero h1 .dim{color:var(--muted)}
+  .hero-sub{margin:26px 0 0;max-width:620px;font-size:17.5px;line-height:1.6;color:var(--muted)}
+  .hero-sub strong{color:var(--text-2);font-weight:500}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
+  .hero-actions .btn{height:42px;padding:0 20px;font-size:14.5px}
+  .new-pill{
+    margin-left:auto;display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px;
+    border:1px solid var(--border);border-radius:999px;font-size:13.5px;color:var(--muted);
+    background:rgba(255,255,255,.02);transition:border-color .15s,color .15s;
+  }
+  .new-pill:hover{border-color:var(--border-strong);color:var(--text-2)}
+  .new-pill .tag{color:var(--text);font-weight:500}
+  .new-pill .arrow{color:var(--faint)}
 
-        :root {
-            --bg:       #19191a;
-            --bg-alpha: #19191aee;
-            --base:     #9fd4df;
-            --text:     #d8eeef;
-            --text-dim: #7ea8b0;
-            --rule:     #fafafa18;
-            --dotted:   #fafafa28;
-            --body:     'Jackwrite', Georgia, serif;
-            --head:     'Overused Grotesk', sans-serif;
-            --label:    'Josefin Sans', sans-serif;
-            --max:      760px;
-        }
+  /* ---------- App panel ---------- */
+  .panel-shell{padding:8px 0 0}
+  .app{
+    border:1px solid var(--border);border-radius:16px;background:var(--panel);
+    box-shadow:0 0 0 1px rgba(0,0,0,.4),0 32px 80px -24px rgba(0,0,0,.8),0 0 120px -40px rgba(94,106,210,.35);
+    overflow:hidden;
+  }
+  .app-top{
+    display:flex;align-items:center;gap:14px;padding:12px 16px;
+    border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);
+  }
+  .dots{display:flex;gap:7px}
+  .dots span{width:11px;height:11px;border-radius:50%;background:#26282b;border:1px solid rgba(255,255,255,.06)}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .crumb b{color:var(--text-2);font-weight:500}
+  .crumb .sep{color:var(--faint)}
+  .app-top .spacer{flex:1}
+  .status-chip{
+    display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;
+    border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--text-2);
+  }
+  .status-chip i{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+  .app-body{display:grid;grid-template-columns:216px 1fr;min-height:430px}
+  .side{border-right:1px solid var(--border);padding:16px 12px;background:rgba(255,255,255,.01)}
+  .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:4px 10px 8px}
+  .side button{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--muted);
+    transition:background .13s,color .13s;
+  }
+  .side button svg{flex:none;opacity:.75}
+  .side button:hover{background:var(--hover);color:var(--text-2)}
+  .side button[aria-selected="true"]{background:rgba(255,255,255,.07);color:var(--text)}
+  .side .count{margin-left:auto;font-size:11.5px;color:var(--faint)}
+  .side-foot{margin-top:22px;padding:12px 10px 2px;border-top:1px solid var(--border);font-size:12.5px;color:var(--faint);line-height:1.6}
+  .side-foot b{color:var(--muted);font-weight:500}
+  .pane{padding:28px 32px 30px;min-width:0}
+  .pane[hidden]{display:none}
+  .pane-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .pane-icon{
+    width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;
+    background:rgba(94,106,210,.16);color:var(--accent-soft);border:1px solid rgba(94,106,210,.3);
+  }
+  .pane h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .pane .lede{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:560px}
+  .pane-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:13px;color:var(--muted)}
+  .pane-meta span{display:inline-flex;align-items:center;gap:7px}
+  .pane-meta i{width:8px;height:8px;border-radius:50%;border:2px solid var(--amber);flex:none}
+  .pane-meta i.done{border-color:var(--green);background:var(--green)}
+  .rows{margin-top:24px;border-top:1px solid var(--border)}
+  .row{
+    display:flex;align-items:center;gap:14px;padding:11px 8px;margin:0 -8px;
+    border-bottom:1px solid var(--border);border-radius:6px;font-size:14px;
+    transition:background .13s;
+  }
+  a.row:hover{background:var(--hover)}
+  .row .id{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);width:76px;flex:none}
+  .row .dot{width:9px;height:9px;border-radius:50%;flex:none;border:2px solid var(--faint)}
+  .row .dot.done{border-color:var(--green);background:rgba(76,183,130,.25)}
+  .row .dot.now{border-color:var(--amber);background:rgba(226,185,61,.3)}
+  .row .name{color:var(--text-2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .role{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .right{margin-left:auto;color:var(--faint);font-size:12.5px;white-space:nowrap;padding-left:12px}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:24px}
+  .stat{background:var(--panel-2);padding:20px}
+  .stat .num{font-size:30px;font-weight:600;letter-spacing:-.03em}
+  .stat .lbl{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .pane-cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+  /* ---------- Logo strip ---------- */
+  .strip{padding:72px 0 8px}
+  .strip .label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .strip-row{
+    display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center;margin-top:26px;
+    font-size:19px;font-weight:600;letter-spacing:-.02em;color:#c9ccd1;
+  }
+  .strip-row span{opacity:.85;transition:opacity .15s}
+  .strip-row span:hover{opacity:1}
+  .strip-row .thin{font-weight:500}
+  .strip-row .serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:0}
 
-        body {
-            background-color: var(--bg);
-            background-image: url('groovepaper.png');
-            background-size: 300px;
-            color: var(--text);
-            font-family: var(--body);
-            font-size: 1.05rem;
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
+  /* ---------- Sections ---------- */
+  section.block{padding:104px 0 0}
+  .block h2.big{
+    margin:0;font-size:clamp(30px,4vw,42px);line-height:1.15;font-weight:600;letter-spacing:-.028em;max-width:760px;
+  }
+  .block h2.big .dim{color:var(--muted)}
+  .block .intro{margin:18px 0 0;max-width:620px;color:var(--muted);font-size:16px}
 
-        .wrap {
-            max-width: var(--max);
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:14px;margin-top:48px}
+  .flow .step{
+    border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--bg-2);
+    transition:border-color .15s,background .15s;
+  }
+  .flow .step:hover{border-color:var(--border-strong);background:var(--panel)}
+  .flow .step .t{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+  .flow .step .t svg{color:var(--muted)}
+  .flow .step p{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .flow .arr{align-self:center;color:var(--faint)}
 
-        /* NAV */
-        nav {
-            position: fixed;
-            top: 0; width: 100%;
-            z-index: 100;
-            background-color: var(--bg-alpha);
-            background-image: url('groovepaper.png');
-            background-size: 300px;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px dotted var(--dotted);
-        }
+  .tri{
+    display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;
+    border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-2);
+  }
+  .tri > article{padding:28px 28px 26px;display:flex;flex-direction:column;min-height:380px}
+  .tri > article + article{border-left:1px solid var(--border)}
+  .tri .visual{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 26px}
+  .tri h3{margin:0;font-size:16.5px;font-weight:500;letter-spacing:-.01em;line-height:1.45}
+  .tri h3 .dim{color:var(--muted);font-weight:400}
+  .tri .go{
+    margin-top:18px;width:38px;height:38px;border-radius:50%;flex:none;
+    border:1px solid var(--border);display:grid;place-items:center;color:var(--text-2);
+    transition:background .15s,border-color .15s;
+  }
+  .tri a.go:hover{background:rgba(255,255,255,.08);border-color:var(--border-strong)}
+  .mini-rows{font-size:13px}
+  .mini-rows .mrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+  .mini-rows .mrow:last-child{border-bottom:0}
+  .mini-rows .mid{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint)}
+  .mini-rows .mname{color:var(--text-2)}
+  .doc-card{
+    border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--panel);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  }
+  .doc-card .dt{font-size:14px;font-weight:500}
+  .doc-card .dm{font-size:12px;color:var(--faint);margin-top:3px}
+  .doc-card .dl{margin-top:14px;display:grid;gap:8px}
+  .doc-card .dl span{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.09)}
+  .doc-card .dl span:nth-child(2){width:82%}
+  .doc-card .dl span:nth-child(3){width:64%;background:rgba(130,143,255,.35)}
+  .run-stats{display:grid;gap:16px}
+  .run-stats .rs{display:flex;align-items:baseline;gap:14px}
+  .run-stats .n{font-size:34px;font-weight:600;letter-spacing:-.03em;min-width:150px}
+  .run-stats .l{font-size:13px;color:var(--muted)}
 
-        .nav-inner {
-            max-width: var(--max);
-            margin: 0 auto;
-            padding: 18px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  /* ---------- Career list ---------- */
+  .career{margin-top:52px;border-top:1px solid var(--border)}
+  .job{
+    display:grid;grid-template-columns:110px 1fr 1.2fr;gap:24px;
+    padding:22px 12px;margin:0 -12px;border-bottom:1px solid var(--border);border-radius:8px;
+    transition:background .13s;align-items:baseline;
+  }
+  .job:hover{background:rgba(255,255,255,.025)}
+  .job .yrs{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint);padding-top:3px}
+  .job .org{font-weight:500;font-size:16px;letter-spacing:-.01em}
+  .job .org .role{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);font-weight:400}
+  .job .note{color:var(--muted);font-size:14.5px;line-height:1.6}
+  .job.current .org::after{
+    content:"Current";margin-left:10px;vertical-align:2px;
+    font-size:11px;font-weight:500;color:var(--accent-soft);
+    border:1px solid rgba(94,106,210,.45);background:rgba(94,106,210,.14);
+    padding:2px 8px;border-radius:999px;letter-spacing:.02em;
+  }
 
-        .nav-name {
-            font-family: var(--head);
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--base);
-            text-decoration: none;
-            letter-spacing: 0.01em;
-        }
+  /* ---------- Writing ---------- */
+  .essays{margin-top:52px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-2)}
+  .essay{display:flex;gap:24px;align-items:center;padding:28px 30px;transition:background .13s}
+  .essay + .essay{border-top:1px solid var(--border)}
+  .essay:hover{background:var(--panel)}
+  .essay .date{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);width:104px;flex:none}
+  .essay h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .essay p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:640px}
+  .essay .arr{margin-left:auto;color:var(--faint);flex:none;transition:transform .15s,color .15s}
+  .essay:hover .arr{transform:translateX(3px);color:var(--text-2)}
 
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+  /* ---------- CTA / footer ---------- */
+  .cta{padding:120px 0 110px;text-align:left}
+  .cta h2{margin:0;font-size:clamp(32px,4.6vw,50px);line-height:1.12;font-weight:600;letter-spacing:-.03em;max-width:720px}
+  .cta h2 .dim{color:var(--muted)}
+  .cta p{margin:20px 0 0;color:var(--muted);max-width:580px;font-size:16px}
+  .cta .hero-actions{margin-top:34px}
+  footer{border-top:1px solid var(--border);padding:36px 0 48px}
+  .foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;font-size:13.5px;color:var(--faint)}
+  .foot nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-left:auto}
+  .foot a{color:var(--muted);padding:6px 0;transition:color .15s}
+  .foot a:hover{color:var(--text)}
 
-        .nav-bracket {
-            font-family: var(--body);
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            line-height: 1.3;
-            white-space: pre;
-        }
+  /* ---------- Command palette ---------- */
+  .palette-back{
+    position:fixed;inset:0;z-index:80;background:rgba(4,5,6,.66);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;
+  }
+  .palette-back[hidden]{display:none}
+  .palette{
+    width:min(560px,100%);background:#141516;border:1px solid var(--border-strong);
+    border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.85);
+  }
+  .palette input{
+    width:100%;border:0;outline:0;background:transparent;color:var(--text);
+    font:inherit;font-size:16px;padding:18px 20px;border-bottom:1px solid var(--border);
+  }
+  .palette input::placeholder{color:var(--faint)}
+  .palette ul{list-style:none;margin:0;padding:8px;max-height:46vh;overflow:auto}
+  .palette li a{
+    display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;
+    font-size:14.5px;color:var(--text-2);
+  }
+  .palette li a .hint{margin-left:auto;font-size:12px;color:var(--faint)}
+  .palette li a.active,.palette li a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .palette .empty{padding:22px;text-align:center;color:var(--faint);font-size:14px}
+  .palette .foot-note{
+    display:flex;gap:18px;padding:11px 16px;border-top:1px solid var(--border);
+    font-size:12px;color:var(--faint);
+  }
+  .palette .foot-note kbd{font-family:"JetBrains Mono",monospace;font-size:11px}
 
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-        }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
 
-        .nav-links a {
-            font-family: var(--label);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-        .nav-links a:hover { color: var(--base); }
-
-        /* HERO */
-        .hero {
-            padding-top: 136px;
-            padding-bottom: 56px;
-            border-bottom: 1px dotted var(--dotted);
-        }
-
-        .hero-kicker {
-            font-family: var(--label);
-            font-size: 0.8rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-family: var(--head);
-            font-weight: 600;
-            font-size: clamp(1.9rem, 5vw, 3rem);
-            line-height: 1.1;
-            color: var(--base);
-            margin-bottom: 24px;
-            letter-spacing: -0.01em;
-        }
-
-        .hero-bio {
-            font-size: 1rem;
-            color: var(--text);
-            line-height: 1.8;
-            max-width: 580px;
-        }
-
-        .hero-bio strong { color: var(--base); font-weight: 700; }
-
-        /* SECTIONS */
-        .section {
-            padding: 52px 0;
-            border-bottom: 1px dotted var(--dotted);
-        }
-
-        .section-header {
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            margin-bottom: 36px;
-            padding-bottom: 14px;
-            border-bottom: 1px dotted var(--dotted);
-        }
-
-        .section-num {
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.16em;
-            color: var(--text-dim);
-        }
-
-        .section-title {
-            font-family: var(--head);
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--base);
-        }
-
-        /* ARC */
-        .arc-entry {
-            display: grid;
-            grid-template-columns: 68px 1fr;
-            gap: 20px;
-            padding: 18px 0;
-            border-bottom: 1px dotted var(--dotted);
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-        .arc-entry.visible { opacity: 1; transform: translateY(0); }
-
-        .arc-year {
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.06em;
-            color: var(--text-dim);
-            padding-top: 3px;
-            line-height: 1.5;
-        }
-
-        .arc-logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 4px;
-        }
-
-        .arc-logo {
-            width: 20px; height: 20px;
-            object-fit: contain;
-            border-radius: 3px;
-            background: rgba(159,212,223,0.07);
-            padding: 2px;
-            border: 1px solid var(--dotted);
-            flex-shrink: 0;
-        }
-
-        .arc-logo-fallback {
-            width: 20px; height: 20px;
-            border-radius: 3px;
-            background: rgba(159,212,223,0.07);
-            border: 1px solid var(--dotted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--label);
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-dim);
-            flex-shrink: 0;
-            letter-spacing: 0.03em;
-        }
-
-        .arc-org {
-            font-family: var(--label);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--base);
-        }
-
-        .arc-role {
-            font-family: var(--head);
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text);
-            margin-bottom: 5px;
-        }
-
-        .arc-desc {
-            font-size: 0.95rem;
-            color: var(--text-dim);
-            line-height: 1.7;
-        }
-
-        /* PIVOT */
-        .pivot-block {
-            border: 1px dotted var(--dotted);
-            padding: 36px 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pivot-block::after {
-            content: '[ SPL ]';
-            position: absolute;
-            right: 28px; top: 20px;
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.16em;
-            color: var(--rule);
-        }
-
-        .pivot-kicker {
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--base);
-            margin-bottom: 10px;
-        }
-
-        .pivot-block h3 {
-            font-family: var(--head);
-            font-weight: 600;
-            font-size: clamp(1rem, 2.5vw, 1.4rem);
-            color: var(--text);
-            line-height: 1.25;
-            margin-bottom: 14px;
-        }
-
-        .pivot-block p {
-            font-size: 0.95rem;
-            color: var(--text-dim);
-            line-height: 1.8;
-            max-width: 500px;
-            margin-bottom: 22px;
-        }
-
-        .pivot-link {
-            font-family: var(--label);
-            font-size: 0.8rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--base);
-            text-decoration: none;
-            border-bottom: 1px dotted var(--base);
-            padding-bottom: 2px;
-            transition: opacity 0.2s;
-        }
-        .pivot-link:hover { opacity: 0.65; }
-
-        /* RUNNING */
-        .strava-wrap { display: flex; flex-direction: column; gap: 14px; }
-
-        .strava-context {
-            font-size: 0.95rem;
-            color: var(--text-dim);
-            line-height: 1.7;
-        }
-
-        /* WRITING */
-        .writing-entry {
-            border: 1px dotted var(--dotted);
-            padding: 36px 40px;
-        }
-
-        .writing-date {
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 10px;
-        }
-
-        .writing-entry h3 {
-            font-family: var(--head);
-            font-weight: 600;
-            font-size: clamp(1rem, 2.5vw, 1.4rem);
-            color: var(--text);
-            line-height: 1.25;
-            margin-bottom: 10px;
-        }
-
-        .writing-entry h3 a {
-            color: var(--text);
-            text-decoration: none;
-        }
-        .writing-entry h3 a:hover { color: var(--base); }
-
-        .writing-entry p {
-            font-size: 0.95rem;
-            color: var(--text-dim);
-            line-height: 1.8;
-            max-width: 500px;
-            margin-bottom: 22px;
-        }
-
-        .writing-links {
-            display: flex;
-            gap: 28px;
-            flex-wrap: wrap;
-        }
-
-        /* FOOTER */
-        footer {
-            padding: 44px 0 36px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 24px;
-        }
-
-        .footer-name {
-            font-family: var(--head);
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--base);
-        }
-
-        .footer-tagline {
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-top: 5px;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 9px;
-        }
-
-        .footer-links a {
-            font-family: var(--label);
-            font-size: 0.8rem;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            transition: color 0.15s;
-        }
-        .footer-links a:hover { color: var(--base); }
-
-        .footer-copy {
-            width: 100%;
-            font-family: var(--label);
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            color: var(--rule);
-            padding-top: 20px;
-            border-top: 1px dotted var(--dotted);
-        }
-
-        /* ANIMATIONS */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 560px) {
-            .nav-bracket { display: none; }
-            .nav-links { flex-direction: row; gap: 14px; }
-            .arc-entry { grid-template-columns: 52px 1fr; }
-            .pivot-block { padding: 24px 20px; }
-            .writing-entry { padding: 24px 20px; }
-            .pivot-block::after { display: none; }
-            footer { flex-direction: column; }
-            .footer-links { align-items: flex-start; }
-        }
-    </style>
+  /* ---------- Mobile ---------- */
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .hero{padding:64px 0 48px}
+    .new-pill{margin-left:0}
+    .app-body{grid-template-columns:1fr;min-height:0}
+    .status-chip{display:none}
+    .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .side{
+      border-right:0;border-bottom:1px solid var(--border);
+      display:flex;flex-wrap:wrap;gap:6px;padding:12px;
+    }
+    .side-label,.side-foot{display:none}
+    .side button{width:auto;white-space:nowrap;padding:9px 10px;border:1px solid var(--border);font-size:13px;gap:7px}
+    .side button[aria-selected="true"]{border-color:var(--border-strong)}
+    .side .count{display:none}
+    .pane{padding:24px 20px 26px}
+    .row .role{display:none}
+    .row .id{width:64px}
+    .stat-grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .flow .arr{transform:rotate(90deg);justify-self:center}
+    .tri{grid-template-columns:1fr}
+    .tri > article{min-height:0}
+    .tri > article + article{border-left:0;border-top:1px solid var(--border)}
+    .job{grid-template-columns:1fr;gap:6px;padding:20px 4px;margin:0}
+    .job .yrs{padding-top:0}
+    .essay{flex-direction:column;align-items:flex-start;gap:8px;padding:24px 22px}
+    .essay .arr{display:none}
+    section.block{padding-top:76px}
+    .strip{padding-top:56px}
+    .cta{padding:84px 0 76px}
+    .kbd-btn .lbl,.kbd-btn kbd{display:none}
+    .kbd-btn{padding:0 12px}
+  }
+</style>
 </head>
 <body>
 
-<nav>
-    <div class="nav-inner">
-        <a href="index.html" class="nav-name">Prashant Roy</a>
-        <div class="nav-right">
-            <span class="nav-bracket">[[&#10;[</span>
-            <div class="nav-links">
-                <a href="#arc">Career</a>
-                <a href="#running">Running</a>
-                <a href="pivot-lab.html">Pivot Lab</a>
-                <a href="blog/index.html">Writing</a>
-            </div>
-            <span class="nav-bracket">]]&#10;]</span>
-        </div>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="Prashant Roy, home"><span class="mark" aria-hidden="true"></span>Prashant Roy</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#career">Career</a>
+      <a href="#pivot-lab">Pivot Lab</a>
+      <a href="#writing">Writing</a>
+      <a href="#running">Running</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="kbd-btn" id="openPalette" aria-haspopup="dialog" aria-label="Open quick navigation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="lbl">Search</span><kbd id="kbdHint">Ctrl K</kbd>
+      </button>
+      <a class="btn btn-white btn-sm" href="mailto:hello@proy.me">Contact</a>
     </div>
-</nav>
+  </div>
+</header>
 
-<div class="wrap">
+<main id="top">
 
-    <!-- HERO -->
-    <div class="hero">
-        <h1>Prashant Roy</h1>
-        <p class="hero-bio">
-            I started as a transactional lawyer. I ended up leading complex commercial deals at <strong>AWS</strong> across EMEA and APJ — the kind that require a room full of lawyers, engineers, and finance people to close. The pivot wasn't accidental. It was architected.<br><br>
-            I also run <strong>marathons</strong>, curate a high-trust alumni network, and mentor lawyers who want out of the specialist trap through the <strong>Strategic Pivot Lab</strong>.
-        </p>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <h1>The pivot wasn&rsquo;t accidental.<br /><span class="dim">It was architected.</span></h1>
+      <p class="hero-sub">
+        I started as a transactional lawyer. I ended up leading complex commercial deals at
+        <strong>AWS</strong> across EMEA and APJ, the kind that require a room full of lawyers,
+        engineers, and finance people to close. I also run marathons, curate a high-trust alumni
+        network, and mentor lawyers who want out of the specialist trap.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="#pivot-lab">Explore the Pivot Lab</a>
+        <a class="btn btn-ghost" href="#writing">Read the writing</a>
+        <a class="new-pill" href="https://www.prashantroy.com/blog/the-outside-option.html">
+          <span class="tag">New</span> The Outside Option <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
+  </div>
 
-    <!-- ARC -->
-    <div class="section" id="arc">
-        <div class="section-header">
-            <span class="section-num">01</span>
-            <span class="section-title">The Arc</span>
+  <!-- App panel -->
+  <div class="panel-shell">
+    <div class="wrap">
+      <div class="app" aria-label="Interactive overview">
+        <div class="app-top">
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="crumb"><b>Prashant Roy</b><span class="sep">/</span><span id="crumbPane">Overview</span></div>
+          <div class="spacer"></div>
+          <span class="status-chip"><i aria-hidden="true"></i>Strategic Customer Engagements, AWS</span>
         </div>
-
-        <div class="arc-entry">
-            <div class="arc-year">2004–09</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/nalsar.ac.in" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">NL</span>
-                    <span class="arc-org">NALSAR University of Law</span>
-                </div>
-                <div class="arc-role">LLB</div>
-                <div class="arc-desc">One of India's top national law universities. Formed the intellectual foundation and a network I've been curating ever since.</div>
+        <div class="app-body">
+          <div class="side" role="tablist" aria-label="Overview sections">
+            <div class="side-label">Workspace</div>
+            <button role="tab" id="tab-overview" aria-selected="true" aria-controls="pane-overview" data-pane="overview" data-crumb="Overview">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+              Overview
+            </button>
+            <button role="tab" id="tab-career" aria-selected="false" aria-controls="pane-career" data-pane="career" data-crumb="Career arc">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Career arc <span class="count">10</span>
+            </button>
+            <button role="tab" id="tab-pivot" aria-selected="false" aria-controls="pane-pivot" data-pane="pivot" data-crumb="Pivot Lab">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>
+              Pivot Lab
+            </button>
+            <button role="tab" id="tab-writing" aria-selected="false" aria-controls="pane-writing" data-pane="writing" data-crumb="Writing">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              Writing <span class="count">2</span>
+            </button>
+            <button role="tab" id="tab-running" aria-selected="false" aria-controls="pane-running" data-pane="running" data-crumb="Running">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+              Running
+            </button>
+            <div class="side-foot">
+              <b>Manchester, UK</b><br />
+              Deals across EMEA and APJ.<br />
+              Parkrun is the Saturday anchor.
             </div>
-        </div>
+          </div>
 
-        <div class="arc-entry">
-            <div class="arc-year">2009–12</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/snrassociates.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">S&amp;R</span>
-                    <span class="arc-org">S&amp;R Associates</span>
+          <div>
+            <!-- Overview pane -->
+            <section class="pane" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="pane-head">
+                <div class="pane-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
                 </div>
-                <div class="arc-role">Associate, Capital Markets</div>
-                <div class="arc-desc">One of India's leading capital markets practices. Transactional work at scale. Learned what deals actually look like from the inside.</div>
-            </div>
-        </div>
+                <div>
+                  <h2>One career, deliberately sequenced</h2>
+                  <p class="lede">Law firm, in-house, back to private practice, then AWS. Each move bought a skill the next one needed.</p>
+                </div>
+              </div>
+              <div class="pane-meta">
+                <span><i class="done" aria-hidden="true"></i>Transactional law</span>
+                <span><i class="done" aria-hidden="true"></i>Commercial counsel</span>
+                <span><i aria-hidden="true"></i>Strategic deals, in progress</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><div class="num">17 yrs</div><div class="lbl">From NALSAR to leading strategic deals at AWS</div></div>
+                <div class="stat"><div class="num">EMEA + APJ</div><div class="lbl">Complex, high-value commercial transactions</div></div>
+                <div class="stat"><div class="num">1:1</div><div class="lbl">Mentoring lawyers out of the specialist trap</div></div>
+              </div>
+              <div class="pane-cta">
+                <button class="btn btn-white btn-sm" data-goto="career">See the full arc</button>
+                <button class="btn btn-ghost btn-sm" data-goto="pivot">How the Pivot Lab works</button>
+              </div>
+            </section>
 
-        <div class="arc-entry">
-            <div class="arc-year">2012–13</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/uchicago.edu" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">UC</span>
-                    <span class="arc-org">University of Chicago Law School</span>
+            <!-- Career pane -->
+            <section class="pane" id="pane-career" role="tabpanel" aria-labelledby="tab-career" hidden>
+              <div class="pane-head">
+                <div class="pane-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
                 </div>
-                <div class="arc-role">LLM</div>
-                <div class="arc-desc">International and comparative law. Built the analytical rigour that translates well beyond courtrooms and contracts.</div>
-            </div>
-        </div>
+                <div>
+                  <h2>Career arc</h2>
+                  <p class="lede">Every step closed, except the current one.</p>
+                </div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="dot now"></span><span class="id">2023-</span><span class="name">Amazon Web Services</span><span class="role">Strategic Customer Engagements</span><span class="right">In progress</span></div>
+                <div class="row"><span class="dot done"></span><span class="id">2020-23</span><span class="name">Amazon Web Services</span><span class="role">Corporate Counsel</span><span class="right">Done</span></div>
+                <div class="row"><span class="dot done"></span><span class="id">2017-20</span><span class="name">Wipro</span><span class="role">Senior Corporate Counsel</span><span class="right">Done</span></div>
+                <div class="row"><span class="dot done"></span><span class="id">2015-16</span><span class="name">Cyril Amarchand Mangaldas</span><span class="role">Senior Associate</span><span class="right">Done</span></div>
+                <div class="row"><span class="dot done"></span><span class="id">2009-12</span><span class="name">S&amp;R Associates</span><span class="role">Associate, Capital Markets</span><span class="right">Done</span></div>
+                <div class="row"><span class="dot done"></span><span class="id">2004-09</span><span class="name">NALSAR University of Law</span><span class="role">LLB</span><span class="right">Done</span></div>
+              </div>
+              <div class="pane-cta"><a class="btn btn-ghost btn-sm" href="#career">Full timeline with notes</a></div>
+            </section>
 
-        <div class="arc-entry">
-            <div class="arc-year">2014–15</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/wipro.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">WP</span>
-                    <span class="arc-org">Wipro</span>
+            <!-- Pivot pane -->
+            <section class="pane" id="pane-pivot" role="tabpanel" aria-labelledby="tab-pivot" hidden>
+              <div class="pane-head">
+                <div class="pane-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>
                 </div>
-                <div class="arc-role">Associate Corporate Counsel</div>
-                <div class="arc-desc">Moved from law firm to global tech company. Owned commercial contracts end-to-end. Started to speak P&L, not just legal risk.</div>
-            </div>
-        </div>
+                <div>
+                  <h2>The Strategic Pivot Lab</h2>
+                  <p class="lede">For lawyers who have hit the ceiling of what their track offers. Structured 1:1 mentoring from someone who has actually crossed over.</p>
+                </div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="dot done"></span><span class="id">STEP 1</span><span class="name">Name the trap</span><span class="role">Technically excellent, chronically underestimated</span></div>
+                <div class="row"><span class="dot done"></span><span class="id">STEP 2</span><span class="name">Pick the crossing</span><span class="role">Deal Strategy, Chief of Staff, VC, international commercial</span></div>
+                <div class="row"><span class="dot now"></span><span class="id">STEP 3</span><span class="name">Architect the pivot</span><span class="role">Sequence the moves, do not leap and hope</span></div>
+              </div>
+              <div class="pane-cta">
+                <a class="btn btn-white btn-sm" href="https://www.prashantroy.com/pivot-lab">Explore the Pivot Lab</a>
+                <a class="btn btn-ghost btn-sm" href="mailto:hello@proy.me">hello@proy.me</a>
+              </div>
+            </section>
 
-        <div class="arc-entry">
-            <div class="arc-year">2015–16</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/cyrilamarchand.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">CAM</span>
-                    <span class="arc-org">Cyril Amarchand Mangaldas</span>
+            <!-- Writing pane -->
+            <section class="pane" id="pane-writing" role="tabpanel" aria-labelledby="tab-writing" hidden>
+              <div class="pane-head">
+                <div class="pane-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </div>
-                <div class="arc-role">Senior Associate</div>
-                <div class="arc-desc">Returned to private practice as a Senior Associate.</div>
-            </div>
-        </div>
+                <div>
+                  <h2>Writing</h2>
+                  <p class="lede">Thinking in public, twice a week. India, technology, and the business of both.</p>
+                </div>
+              </div>
+              <div class="rows">
+                <a class="row" href="https://www.prashantroy.com/blog/the-outside-option.html">
+                  <span class="dot done"></span><span class="id">18 DEC 26</span>
+                  <span class="name">The Outside Option</span>
+                  <span class="role">Indian cricket and the case for an NBA-style settlement</span>
+                  <span class="right">Read &rarr;</span>
+                </a>
+                <a class="row" href="https://www.prashantroy.com/blog/the-y2ai-cleanup.html">
+                  <span class="dot done"></span><span class="id">10 DEC 26</span>
+                  <span class="name">The Y2AI Cleanup</span>
+                  <span class="role">Indian IT as the accountability layer for AI output</span>
+                  <span class="right">Read &rarr;</span>
+                </a>
+              </div>
+              <div class="pane-cta"><a class="btn btn-ghost btn-sm" href="https://www.prashantroy.com/blog">All writing</a></div>
+            </section>
 
-        <div class="arc-entry">
-            <div class="arc-year">2016–17</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/apollotyres.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">AT</span>
-                    <span class="arc-org">Apollo Tyres</span>
+            <!-- Running pane -->
+            <section class="pane" id="pane-running" role="tabpanel" aria-labelledby="tab-running" hidden>
+              <div class="pane-head">
+                <div class="pane-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
                 </div>
-                <div class="arc-role">Group Manager</div>
-                <div class="arc-desc">Group Manager at Apollo Tyres, back in-house.</div>
-            </div>
-        </div>
-
-        <div class="arc-entry">
-            <div class="arc-year">2017–20</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/wipro.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">WP</span>
-                    <span class="arc-org">Wipro</span>
+                <div>
+                  <h2>Running</h2>
+                  <p class="lede">Long-distance runner for 10+ years. Consistency over heroics, five sessions a week.</p>
                 </div>
-                <div class="arc-role">Senior Corporate Counsel</div>
-                <div class="arc-desc">Returned to Wipro as Senior Corporate Counsel.</div>
-            </div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><div class="num">15,000+ km</div><div class="lbl">Logged, across 44+ pairs of shoes</div></div>
+                <div class="stat"><div class="num">3:41:56</div><div class="lbl">Marathon personal best</div></div>
+                <div class="stat"><div class="num">Sat</div><div class="lbl">Parkrun, the weekly anchor</div></div>
+              </div>
+              <div class="pane-cta"><a class="btn btn-ghost btn-sm" href="#running">More on running</a></div>
+            </section>
+          </div>
         </div>
-
-        <div class="arc-entry">
-            <div class="arc-year">2020–23</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/aws.amazon.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">AWS</span>
-                    <span class="arc-org">Amazon Web Services</span>
-                </div>
-                <div class="arc-role">Corporate Counsel</div>
-                <div class="arc-desc">Joined AWS as Corporate Counsel, based in Gurugram.</div>
-            </div>
-        </div>
-
-        <div class="arc-entry">
-            <div class="arc-year">2023–</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <img class="arc-logo" src="https://logo.clearbit.com/aws.amazon.com" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span class="arc-logo-fallback" style="display:none">AWS</span>
-                    <span class="arc-org">Amazon Web Services</span>
-                </div>
-                <div class="arc-role">Strategic Customer Engagements</div>
-                <div class="arc-desc">Leading complex, high-value commercial transactions across EMEA and APJ. The deals are large, the stakeholders are senior, and the commercial problems are genuinely hard. This is where the arc was always pointing.</div>
-            </div>
-        </div>
-
-        <div class="arc-entry">
-            <div class="arc-year">2024</div>
-            <div>
-                <div class="arc-logo-wrap">
-                    <span class="arc-logo-fallback" style="display:flex">MB</span>
-                    <span class="arc-org">Executive MBA</span>
-                </div>
-                <div class="arc-role">Distance learning, completed while at AWS</div>
-                <div class="arc-desc">The credential wasn't the point. Understanding how business leaders think was.</div>
-            </div>
-        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- PIVOT LAB -->
-    <div class="section" id="pivotlab">
-        <div class="section-header">
-            <span class="section-num">02</span>
-            <span class="section-title">Strategic Pivot Lab</span>
-        </div>
-        <div class="pivot-block fade-up">
-            <div class="pivot-kicker">Founded by Prashant Roy</div>
-            <h3>For lawyers who've hit the ceiling<br>of what their track offers.</h3>
-            <p>The Specialist Trap is real. You're technically excellent, intellectually credible, and chronically underestimated by people who run P&Ls. The Pivot Lab is a structured 1:1 mentoring programme for lawyers and specialists who want to cross over into Deal Strategy, Chief of Staff, VC, or international commercial roles — and need someone who has actually done it to help them think it through.</p>
-            <a href="pivot-lab.html" class="pivot-link">Explore the Pivot Lab →</a>
-        </div>
+  <!-- Institutions strip -->
+  <div class="strip">
+    <div class="wrap">
+      <div class="label">The arc, in order</div>
+      <div class="strip-row" aria-label="Institutions">
+        <span class="serif">NALSAR</span>
+        <span>S&amp;R Associates</span>
+        <span class="serif">UChicago Law</span>
+        <span class="thin">Wipro</span>
+        <span>Cyril Amarchand</span>
+        <span class="thin">Apollo Tyres</span>
+        <span>aws</span>
+      </div>
     </div>
+  </div>
 
-    <!-- RUNNING -->
-    <div class="section" id="running">
-        <div class="section-header">
-            <span class="section-num">03</span>
-            <span class="section-title">Running</span>
+  <!-- Method -->
+  <section class="block">
+    <div class="wrap">
+      <h2 class="big">Built on a shared foundation.<br /><span class="dim">Law, commerce, and the deals in between.</span></h2>
+      <p class="intro">The same sequence, applied twice: once to my own career, now to the lawyers I mentor. Nothing here was a leap. Each stage funded the next.</p>
+      <div class="flow">
+        <div class="step">
+          <div class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/></svg>Law</div>
+          <p>Capital markets at S&amp;R. Learned what deals actually look like from the inside.</p>
         </div>
-        <div class="strava-wrap fade-up">
-            <p class="strava-context">Long-distance runner for 10+ years. Everything else is on Strava.</p>
-            <a style="display:inline-block;background-color:#FC5200;color:#fff;padding:5px 10px 5px 30px;font-size:11px;font-family:Helvetica,Arial,sans-serif;white-space:nowrap;text-decoration:none;background-repeat:no-repeat;background-position:10px center;border-radius:3px;background-image:url('https://badges.strava.com/logo-strava-echelon.png')" href="https://strava.com/athletes/1913092" target="_blank">
-                Follow me on
-                <img src="https://badges.strava.com/logo-strava.png" alt="Strava" style="margin-left:2px;vertical-align:text-bottom" height="13" width="51">
-            </a>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+        <div class="step">
+          <div class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Commercial</div>
+          <p>In-house at Wipro and Apollo. Started to speak P&amp;L, not just legal risk.</p>
         </div>
-    </div>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+        <div class="step">
+          <div class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg>Deals</div>
+          <p>Strategic Customer Engagements at AWS. The deals are large, the problems genuinely hard.</p>
+        </div>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+        <div class="step">
+          <div class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14.2a6.5 6.5 0 0 1 4 5.8"/></svg>Mentoring</div>
+          <p>The Pivot Lab. Helping specialists cross over without starting again.</p>
+        </div>
+      </div>
 
-    <!-- WRITING -->
-    <div class="section" id="writing">
-        <div class="section-header">
-            <span class="section-num">04</span>
-            <span class="section-title">Writing</span>
-        </div>
-        <div class="writing-entry fade-up">
-            <div class="writing-date">10 December 2026</div>
-            <h3><a href="blog/the-y2ai-cleanup.html">The Y2AI Cleanup</a></h3>
-            <p>Indian IT wins if it becomes the accountability layer for AI output. Not content — thinking in public.</p>
-            <div class="writing-links">
-                <a href="blog/the-y2ai-cleanup.html" class="pivot-link">Read the essay →</a>
-                <a href="blog/index.html" class="pivot-link">All writing →</a>
+      <div class="tri">
+        <article id="pivot-lab">
+          <div class="visual">
+            <div class="mini-rows">
+              <div class="mrow"><span class="mid">PIVOT-01</span><span class="mname">Deal Strategy</span></div>
+              <div class="mrow"><span class="mid">PIVOT-02</span><span class="mname">Chief of Staff</span></div>
+              <div class="mrow"><span class="mid">PIVOT-03</span><span class="mname">Venture capital</span></div>
+              <div class="mrow"><span class="mid">PIVOT-04</span><span class="mname">International commercial roles</span></div>
             </div>
-        </div>
+          </div>
+          <h3>Pivot Lab. <span class="dim">1:1 mentoring for lawyers who want out of the specialist trap.</span></h3>
+          <a class="go" href="https://www.prashantroy.com/pivot-lab" aria-label="Explore the Pivot Lab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article>
+          <div class="visual">
+            <div class="doc-card">
+              <div class="dt">The Y2AI Cleanup</div>
+              <div class="dm">Anchor thesis, 10 December 2026</div>
+              <div class="dl" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <h3>Writing. <span class="dim">Essays on Indian tech, cricket economics, and where accountability lives.</span></h3>
+          <a class="go" href="#writing" aria-label="Go to writing">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article id="running">
+          <div class="visual">
+            <div class="run-stats">
+              <div class="rs"><span class="n">15,000+</span><span class="l">kilometres logged</span></div>
+              <div class="rs"><span class="n">3:41:56</span><span class="l">marathon PB</span></div>
+              <div class="rs"><span class="n">5x</span><span class="l">sessions a week, Parkrun anchor</span></div>
+            </div>
+          </div>
+          <h3>Running. <span class="dim">A decade of long distance. Everything else is on Strava.</span></h3>
+          <a class="go" href="#career" aria-label="Back to the career arc">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div>
-            <div class="footer-name">Prashant Roy</div>
-            <div class="footer-tagline">Manchester, UK &nbsp;·&nbsp; 2026</div>
+  <!-- Career -->
+  <section class="block" id="career">
+    <div class="wrap">
+      <h2 class="big">The full arc.<br /><span class="dim">Seventeen years, ten moves, one direction.</span></h2>
+      <div class="career">
+        <div class="job current">
+          <span class="yrs">2023-</span>
+          <span class="org">Amazon Web Services<span class="role">Strategic Customer Engagements</span></span>
+          <span class="note">Leading complex, high-value commercial transactions across EMEA and APJ. The deals are large, the stakeholders are senior, and the commercial problems are genuinely hard. This is where the arc was always pointing.</span>
         </div>
-        <div class="footer-links">
-            <a href="https://linkedin.com/in/prashantroy" target="_blank">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-            </a>
-            <a href="https://strava.com/athletes/1913092" target="_blank">
-                <i class="fa-brands fa-strava"></i> Strava
-            </a>
-            <a href="pivot-lab.html">
-                <i class="fa-solid fa-flask"></i> Pivot Lab
-            </a>
-            <a href="blog/index.html">
-                <i class="fa-solid fa-pen"></i> Writing
-            </a>
+        <div class="job">
+          <span class="yrs">2024</span>
+          <span class="org">Executive MBA<span class="role">Distance learning, completed while at AWS</span></span>
+          <span class="note">The credential was not the point. Understanding how business leaders think was.</span>
         </div>
-        <div class="footer-copy">© 2026 Prashant Roy. All rights reserved.</div>
-    </footer>
+        <div class="job">
+          <span class="yrs">2020-23</span>
+          <span class="org">Amazon Web Services<span class="role">Corporate Counsel</span></span>
+          <span class="note">Joined AWS as Corporate Counsel, based in Gurugram.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2017-20</span>
+          <span class="org">Wipro<span class="role">Senior Corporate Counsel</span></span>
+          <span class="note">Returned to Wipro as Senior Corporate Counsel.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2016-17</span>
+          <span class="org">Apollo Tyres<span class="role">Group Manager</span></span>
+          <span class="note">Group Manager at Apollo Tyres, back in-house.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2015-16</span>
+          <span class="org">Cyril Amarchand Mangaldas<span class="role">Senior Associate</span></span>
+          <span class="note">Returned to private practice as a Senior Associate.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2014-15</span>
+          <span class="org">Wipro<span class="role">Associate Corporate Counsel</span></span>
+          <span class="note">Moved from law firm to global tech company. Owned commercial contracts end-to-end. Started to speak P&amp;L, not just legal risk.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2012-13</span>
+          <span class="org">University of Chicago Law School<span class="role">LLM</span></span>
+          <span class="note">International and comparative law. Built the analytical rigour that translates well beyond courtrooms and contracts.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2009-12</span>
+          <span class="org">S&amp;R Associates<span class="role">Associate, Capital Markets</span></span>
+          <span class="note">One of India&rsquo;s leading capital markets practices. Transactional work at scale. Learned what deals actually look like from the inside.</span>
+        </div>
+        <div class="job">
+          <span class="yrs">2004-09</span>
+          <span class="org">NALSAR University of Law<span class="role">LLB</span></span>
+          <span class="note">One of India&rsquo;s top national law universities. Formed the intellectual foundation and a network I have been curating ever since.</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- Writing -->
+  <section class="block" id="writing">
+    <div class="wrap">
+      <h2 class="big">Writing.<br /><span class="dim">Not content. Thinking in public.</span></h2>
+      <div class="essays">
+        <a class="essay" href="https://www.prashantroy.com/blog/the-outside-option.html">
+          <span class="date">18 DEC 2026</span>
+          <span>
+            <h3>The Outside Option</h3>
+            <p>Indian cricket players have no outside option, no union, and no claim on the pool. The case for an NBA-style settlement.</p>
+          </span>
+          <span class="arr" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="essay" href="https://www.prashantroy.com/blog/the-y2ai-cleanup.html">
+          <span class="date">10 DEC 2026</span>
+          <span>
+            <h3>The Y2AI Cleanup</h3>
+            <p>Indian IT wins if it becomes the accountability layer for AI output.</p>
+          </span>
+          <span class="arr" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Hit the ceiling of<br />your track? <span class="dim">Architect the pivot.</span></h2>
+      <p>The Specialist Trap is real. You are technically excellent, intellectually credible, and chronically underestimated by people who run P&amp;Ls. The Pivot Lab is structured 1:1 mentoring for the crossing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="https://www.prashantroy.com/pivot-lab">Explore the Pivot Lab</a>
+        <a class="btn btn-ghost" href="mailto:hello@proy.me">hello@proy.me</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Prashant Roy, Manchester</span>
+    <nav aria-label="Footer">
+      <a href="#career">Career</a>
+      <a href="https://www.prashantroy.com/pivot-lab">Pivot Lab</a>
+      <a href="https://www.prashantroy.com/blog">Writing</a>
+      <a href="mailto:hello@proy.me">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Command palette -->
+<div class="palette-back" id="paletteBack" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <input id="paletteInput" type="text" placeholder="Jump to..." autocomplete="off" aria-label="Search destinations" />
+    <ul id="paletteList"></ul>
+    <div class="foot-note"><span><kbd>up</kbd> <kbd>down</kbd> navigate</span><span><kbd>enter</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
 </div>
 
 <script>
-    const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+(function(){
+  "use strict";
 
-    document.querySelectorAll('.arc-entry').forEach((el, i) => {
-        el.style.transitionDelay = `${i * 55}ms`;
-        obs.observe(el);
+  /* Tabs in the app panel */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".side [role='tab']"));
+  var crumb = document.getElementById("crumbPane");
+  function selectTab(name, focus){
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-pane") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById("pane-" + t.getAttribute("data-pane")).hidden = !on;
+      if (on){
+        crumb.textContent = t.getAttribute("data-crumb");
+        if (focus) t.focus();
+      }
     });
-    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
-</script>
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectTab(t.getAttribute("data-pane"), false); });
+    t.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      var dir = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
+      var next = tabs[(i + dir + tabs.length) % tabs.length];
+      selectTab(next.getAttribute("data-pane"), true);
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ selectTab(b.getAttribute("data-goto"), false); });
+  });
 
+  /* Command palette */
+  var destinations = [
+    { label: "Career arc", hint: "Section", href: "#career" },
+    { label: "The Strategic Pivot Lab", hint: "Section", href: "#pivot-lab" },
+    { label: "Writing", hint: "Section", href: "#writing" },
+    { label: "Running", hint: "Section", href: "#running" },
+    { label: "The Outside Option", hint: "Essay, 18 Dec 2026", href: "https://www.prashantroy.com/blog/the-outside-option.html" },
+    { label: "The Y2AI Cleanup", hint: "Essay, 10 Dec 2026", href: "https://www.prashantroy.com/blog/the-y2ai-cleanup.html" },
+    { label: "Pivot Lab on prashantroy.com", hint: "External", href: "https://www.prashantroy.com/pivot-lab" },
+    { label: "Email hello@proy.me", hint: "Contact", href: "mailto:hello@proy.me" }
+  ];
+  var back = document.getElementById("paletteBack");
+  var input = document.getElementById("paletteInput");
+  var list = document.getElementById("paletteList");
+  var active = 0, visible = destinations.slice();
+
+  if (/Mac|iPhone|iPad/.test(navigator.platform || "")) {
+    document.getElementById("kbdHint").textContent = "\u2318K";
+  }
+
+  function render(){
+    list.innerHTML = "";
+    if (!visible.length){
+      var li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "No matches";
+      list.appendChild(li);
+      return;
+    }
+    visible.forEach(function(d, i){
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = d.href;
+      if (i === active) a.className = "active";
+      var name = document.createElement("span");
+      name.textContent = d.label;
+      var hint = document.createElement("span");
+      hint.className = "hint";
+      hint.textContent = d.hint;
+      a.appendChild(name);
+      a.appendChild(hint);
+      a.addEventListener("click", closePalette);
+      a.addEventListener("mouseenter", function(){ active = i; render(); });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+  function openPalette(){
+    back.hidden = false;
+    input.value = "";
+    visible = destinations.slice();
+    active = 0;
+    render();
+    input.focus();
+  }
+  function closePalette(){ back.hidden = true; }
+  document.getElementById("openPalette").addEventListener("click", openPalette);
+  back.addEventListener("click", function(e){ if (e.target === back) closePalette(); });
+  input.addEventListener("input", function(){
+    var q = input.value.trim().toLowerCase();
+    visible = destinations.filter(function(d){
+      return (d.label + " " + d.hint).toLowerCase().indexOf(q) !== -1;
+    });
+    active = 0;
+    render();
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")){
+      e.preventDefault();
+      back.hidden ? openPalette() : closePalette();
+      return;
+    }
+    if (back.hidden) return;
+    if (e.key === "Escape"){ closePalette(); }
+    else if (e.key === "ArrowDown"){ e.preventDefault(); active = Math.min(active + 1, visible.length - 1); render(); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); active = Math.max(active - 1, 0); render(); }
+    else if (e.key === "Enter" && visible[active]){
+      var href = visible[active].href;
+      closePalette();
+      if (href.charAt(0) === "#"){
+        var el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.href = href;
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
