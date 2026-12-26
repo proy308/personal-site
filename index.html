@@ -162,13 +162,14 @@
   .app-body{display:grid;grid-template-columns:216px 1fr;min-height:430px}
   .side{border-right:1px solid var(--border);padding:16px 12px;background:rgba(255,255,255,.01)}
   .side-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:4px 10px 8px}
-  .side button{
+  .side button,.side a.side-link{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;
     padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--muted);
     transition:background .13s,color .13s;
   }
-  .side button svg{flex:none;opacity:.75}
-  .side button:hover{background:var(--hover);color:var(--text-2)}
+  .side a.side-link{text-decoration:none;cursor:pointer}
+  .side button svg,.side a.side-link svg{flex:none;opacity:.75}
+  .side button:hover,.side a.side-link:hover{background:var(--hover);color:var(--text-2)}
   .side button[aria-selected="true"]{background:rgba(255,255,255,.07);color:var(--text)}
   .side .count{margin-left:auto;font-size:11.5px;color:var(--faint)}
   .side-foot{margin-top:22px;padding:12px 10px 2px;border-top:1px solid var(--border);font-size:12.5px;color:var(--faint);line-height:1.6}
@@ -362,7 +363,7 @@
       display:flex;flex-wrap:wrap;gap:6px;padding:12px;
     }
     .side-label,.side-foot{display:none}
-    .side button{width:auto;white-space:nowrap;padding:9px 10px;border:1px solid var(--border);font-size:13px;gap:7px}
+    .side button,.side a.side-link{width:auto;white-space:nowrap;padding:9px 10px;border:1px solid var(--border);font-size:13px;gap:7px}
     .side button[aria-selected="true"]{border-color:var(--border-strong)}
     .side .count{display:none}
     .pane{padding:24px 20px 26px}
@@ -463,11 +464,10 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
               Running
             </button>
-            <div class="side-foot">
-              <b>Manchester, UK</b><br />
-              Deals across EMEA and APJ.<br />
-              Parkrun is the Saturday anchor.
-            </div>
+            <a class="side-link" href="https://www.prashantroy.com/built.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              Built
+            </a>
           </div>
 
           <div>
